@@ -1,0 +1,976 @@
+###################### Filebeat Configuration Example #########################
+
+# This file is an example configuration file highlighting only the most common
+# options. The filebeat.reference.yml file from the same directory contains all the
+# supported options with more comments. You can use it as a reference.
+#
+# You can find the full configuration reference here:
+# https://www.elastic.co/guide/en/beats/filebeat/index.html
+
+# For more available modules and options, please see the filebeat.reference.yml sample
+# configuration file.
+
+#=========================== Filebeat inputs =============================
+
+filebeat.inputs:
+
+# Each - is an input. Most options can be set at the input level, so
+# you can use different inputs for various configurations.
+# Below are the input specific configurations.
+
+##API
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/api/tesde/wl/subsistema.log
+    - /logs/api/tesde/wl/subsistema.log.1
+    - /logs/api/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: api
+  tags: ["subsistema","desamx","api"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/api/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: api
+#  tags: ["subsworkload","desamx","api"]
+#  fields_under_root: true
+
+##APT
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/apt/tesde/wl/subsistema.log
+    - /logs/apt/tesde/wl/subsistema.log.1
+    - /logs/apt/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: apt
+  tags: ["subsistema","desamx","apt"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/apt/tesde/wl/subsWorkLoad_apt.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: apt
+#  tags: ["subsworkload","desamx","apt"]
+#  fields_under_root: true
+
+##CAM
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cam/tesde/wl/subsistema.log
+    - /logs/cam/tesde/wl/subsistema.log.1
+    - /logs/cam/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: cam
+  tags: ["subsistema","desamx","cam"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cam/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: cam
+#  tags: ["subsworkload","desamx","cam"]
+#  fields_under_root: true
+
+##CIL
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cil/tesde/subsistema.log
+    - /logs/cil/tesde/subsistema.log.1
+    - /logs/cil/tesde/subsistema.log.2  
+  fields:
+    ambiente: DesarrolloMX
+    frente: cil
+  tags: ["subsistema","desamx","cil"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cil/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: cil
+#  tags: ["subsworkload","desamx","cil"]
+#  fields_under_root: true
+
+##CLD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cld/tesde/wl/subsistema.log
+    - /logs/cld/tesde/wl/subsistema.log.1
+    - /logs/cld/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: cld
+  tags: ["subsistema","desamx","cld"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cld/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: cld
+#  tags: ["subsworkload","desamx","cld"]
+#  fields_under_root: true
+
+##CMI
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cmi/tesde/wl/subsistema.log
+    - /logs/cmi/tesde/wl/subsistema.log.1
+    - /logs/cmi/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: cmi
+  tags: ["subsistema","desamx","cmi"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cmi/tesde/wl/subsWorkLoad_cmi.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: cmi
+#  tags: ["subsworkload","desamx","cmi"]
+#  fields_under_root: true
+
+##DWH
+- type: log
+  enabled: true
+  paths:
+    - /logs/dwh/tesde/wl/dwh.log
+    - /logs/dwh/tesde/wl/dwh.log.1
+    - /logs/dwh/tesde/wl/dwh.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: dwh
+  tags: ["subsistema","desamx","dwh"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/dwh/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: dwh
+#  tags: ["subsworkload","desamx","dwh"]
+#  fields_under_root: true
+
+##FLU
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/flu/tesde/wl/subsistema.log
+    - /logs/flu/tesde/wl/subsistema.log.1
+    - /logs/flu/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: flu
+  tags: ["subsistema","desamx","flu"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/flu/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: flu
+#  tags: ["subsworkload","desamx","flu"]
+#  fields_under_root: true
+
+##IYD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/iyd/tesde/wl/subsistema.log
+    - /logs/iyd/tesde/wl/subsistema.log.1
+    - /logs/iyd/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: iyd
+  tags: ["subsistema","desamx","iyd"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/iyd/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: iyd
+#  tags: ["subsworkload","desamx","iyd"]
+#  fields_under_root: true
+
+##LAB
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/lab/tesde/wl/subsistema.log
+    - /logs/lab/tesde/wl/subsistema.log.1
+    - /logs/lab/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: lab
+  tags: ["subsistema","desamx","lab"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lab/tesde/wl/subsWorkLoad_lab.log*
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: lab
+#  tags: ["subsworkload","desamx","lab"]
+#  fields_under_root: true
+
+##LIN
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/lin/tesde/wl/subsistema.log
+    - /logs/lin/tesde/wl/subsistema.log.1
+    - /logs/lin/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: lin
+  tags: ["subsistema","desamx","lin"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lin/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: lin
+#  tags: ["subsworkload","desamx","lin"]
+#  fields_under_root: true
+
+##MCA
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mca/tesde/wl/mca.log
+#    - /logs/mca/tesde/wl/mca.log.1
+#    - /logs/mca/tesde/wl/mca.log.2
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: mca
+#  tags: ["subsistema","desamx","mca"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#   harvester_limit: 100
+#  close_inactive: 1m
+  
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mca/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: mca
+#  tags: ["subsworkload","desamx","mca"]
+#  fields_under_root: true
+
+##MOD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/mod/tesde/wl/subsistema.log
+    - /logs/mod/tesde/wl/subsistema.log.1
+    - /logs/mod/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: mod
+  tags: ["subsistema","desamx","mod"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/mod/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: mod
+#  tags: ["subsworkload","desamx","mod"]
+#  fields_under_root: true
+
+##MON
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mon/tesde/wl/mon.log
+#    - /logs/mon/tesde/wl/mon.log.1
+#    - /logs/mon/tesde/wl/mon.log.2
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: mon
+#  tags: ["subsistema","desamx","mon"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#   harvester_limit: 100
+#  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mon/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: mon
+#  tags: ["subsworkload","desamx","mon"]
+#  fields_under_root: true
+
+##ODR
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/odr/tesde/wl/subsistema.log
+    - /logs/odr/tesde/wl/subsistema.log.1
+    - /logs/odr/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: odr
+  tags: ["subsistema","desamx","odr"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/odr/tesde/wl/subsWorkLoad_odr.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: odr
+#  tags: ["subsworkload","desamx","odr"]
+#  fields_under_root: true
+
+##OFA
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/ofa/tesde/wl/subsistema.log
+    - /logs/ofa/tesde/wl/subsistema.log.1
+    - /logs/ofa/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: ofa
+  tags: ["subsistema","desamx","ofa"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/ofa/tesde/wl/SubsWorkLoad_ofa.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: ofa
+#  tags: ["subsworkload","desamx","ofa"]
+#  fields_under_root: true
+
+##PLA
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/pla/tesde/wl/subsistema.log
+    - /logs/pla/tesde/wl/subsistema.log.1
+    - /logs/pla/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: pla
+  tags: ["subsistema","desamx","pla"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/pla/tesde/wl/subsWorkLoad_pla.log*
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: pla
+#  tags: ["subsworkload","desamx","pla"]
+#  fields_under_root: true
+
+##PRO
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/pro/tesde/wl/subsistema.log
+    - /logs/pro/tesde/wl/subsistema.log.1
+    - /logs/pro/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: pro
+  tags: ["subsistema","desamx","pro"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/pro/tesde/wl/subsWorkLoad_pro.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: pro
+#  tags: ["subsworkload","desamx","pro"]
+#  fields_under_root: true
+
+##REC
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/rec/tesde/wl/subsistema.log
+    - /logs/rec/tesde/wl/subsistema.log.1
+    - /logs/rec/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: rec
+  tags: ["subsistema","desamx","rec"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/rec/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: rec
+#  tags: ["subsworkload","desamx","rec"]
+#  fields_under_root: true
+
+##RED
+- type: log
+  enabled: true
+  paths:
+    - /logs/red/tesde/wl/switch.log
+    - /logs/red/tesde/wl/switch.log.1
+    - /logs/red/tesde/wl/switch.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: red
+  tags: ["subsistema","desamx","red"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/red/tesde/wl/swit.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: red
+#  tags: ["subsworkload","desamx","red"]
+#  fields_under_root: true
+
+##SAP
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sap/tesde/wl/subsistema.log
+    - /logs/sap/tesde/wl/subsistema.log.1
+    - /logs/sap/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: sap
+  tags: ["subsistema","desamx","sap"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sap/tesde/wl/subsWorkLoad_sap.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: sap
+#  tags: ["subsworkload","desamx","sap"]
+#  fields_under_root: true
+
+##SCE
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sce/tesde/wl/subsistema.log
+    - /logs/sce/tesde/wl/subsistema.log.1
+    - /logs/sce/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: sce
+  tags: ["subsistema","desamx","sce"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sce/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: sce
+#  tags: ["subsworkload","desamx","sce"]
+#  fields_under_root: true
+
+##SCH
+- type: log
+  enabled: true
+  paths:
+    - /logs/sch/tesde/wl/scheduler.log
+    - /logs/sch/tesde/wl/scheduler.log.1
+    - /logs/sch/tesde/wl/scheduler.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: sch
+  tags: ["subsistema","desamx","sch"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/sch/tesde/wl/subsWorkLoad.log*
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: sch
+#  tags: ["subsworkload","desamx","sch"]
+#  fields_under_root: true
+
+##SER
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/ser/tesde/wl/subsistema.log
+    - /logs/ser/tesde/wl/subsistema.log.1
+    - /logs/ser/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: ser
+  tags: ["subsistema","desamx","ser"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/ser/tesde/wl/subsWorkLoad_ser.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: ser
+#  tags: ["subsworkload","desamx","ser"]
+#  fields_under_root: true
+
+##UNI
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/uni/tesde/wl/subsistema.log
+    - /logs/uni/tesde/wl/subsistema.log.1
+    - /logs/uni/tesde/wl/subsistema.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: uni
+  tags: ["subsistema","desamx","uni"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/uni/tesde/wl/SubsWorkLoad_pru.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: uni
+#  tags: ["subsworkload","desamx","uni"]
+#  fields_under_root: true
+
+##WES
+- type: log
+  enabled: true
+  paths:
+    - /logs/wes/tesde/wl/webservices.log
+    - /logs/wes/tesde/wl/webservices.log.1
+    - /logs/wes/tesde/wl/webservices.log.2
+  fields:
+    ambiente: DesarrolloMX
+    frente: wes
+  tags: ["subsistema","desamx","wes"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/wes/tesde/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: DesarrolloMX
+#    frente: wes
+#  tags: ["subsworkload","desamx","wes"]
+#  fields_under_root: true
+
+#============================= Filebeat modules ===============================
+
+filebeat.config.modules:
+  # Glob pattern for configuration loading
+  path: ${path.config}/modules.d/*.yml
+
+  # Set to true to enable config reloading
+  reload.enabled: true
+
+  # Period on which files under path should be checked for changes
+  reload.period: 10s
+
+#==================== Elasticsearch template setting ==========================
+
+setup.template.settings:
+  index.number_of_shards: 1
+  #index.codec: best_compression
+  _source.enabled: true
+
+#================================ General =====================================
+
+# The name of the shipper that publishes the network data. It can be used to group
+# all the transactions sent by a single shipper in the web interface.
+#name:
+
+# The tags of the shipper are included in their own field with each
+# transaction published.
+
+
+# Optional fields that you can specify to add additional information to the
+# output.
+# fields:
+#  env: staging
+
+#============================== Dashboards =====================================
+# These settings control loading the sample dashboards to the Kibana index. Loading
+# the dashboards is disabled by default and can be enabled either by setting the
+# options here or by using the `setup` command.
+#setup.dashboards.enabled: false
+
+# The URL from where to download the dashboards archive. By default this URL
+# has a value which is computed based on the Beat name and version. For released
+# versions, this URL points to the dashboard archive on the artifacts.elastic.co
+# website.
+#setup.dashboards.url:
+
+#============================== Kibana =====================================
+
+# Starting with Beats version 6.0.0, the dashboards are loaded via the Kibana API.
+# This requires a Kibana endpoint configuration.
+setup.kibana:
+
+  # Kibana Host
+  # Scheme and port can be left out and will be set to the default (http and 5601)
+  # In case you specify and additional path, the scheme is required: http://localhost:5601/path
+  # IPv6 addresses should always be defined as: https://[2001:db8::1]:5601
+  host: "10.221.1.33:5601"
+
+  # Kibana Space ID
+  # ID of the Kibana Space into which the dashboards should be loaded. By default,
+  # the Default Space will be used.
+  #space.id:
+
+#============================= Elastic Cloud ==================================
+
+# These settings simplify using Filebeat with the Elastic Cloud (https://cloud.elastic.co/).
+
+# The cloud.id setting overwrites the `output.elasticsearch.hosts` and
+# `setup.kibana.host` options.
+# You can find the `cloud.id` in the Elastic Cloud web UI.
+#cloud.id:
+
+# The cloud.auth setting overwrites the `output.elasticsearch.username` and
+# `output.elasticsearch.password` settings. The format is `<user>:<pass>`.
+#cloud.auth:
+
+#================================ Outputs =====================================
+
+# Configure what output to use when sending the data collected by the beat.
+
+#-------------------------- Elasticsearch output ------------------------------
+# output.elasticsearch:
+  # Array of hosts to connect to.
+  # hosts: ["localhost:9200"]
+
+  # Optional protocol and basic auth credentials.
+  #protocol: "https"
+  #username: "elastic"
+  #password: "changeme"
+
+#----------------------------- Logstash output --------------------------------
+output.logstash:
+  # Boolean flag to enable or disable the output module.
+  enabled: true
+
+  # The Logstash hosts
+  hosts: ["10.221.1.33:5005"]
+
+  compression_level: 3
+
+  # Number of workers per Logstash host.
+  worker: 4
+
+  # The number of seconds to wait before trying to reconnect to Logstash
+  # after a network error. After waiting backoff.init seconds, the Beat
+  # tries to reconnect. If the attempt fails, the backoff timer is increased
+  # exponentially up to backoff.max. After a successful connection, the backoff
+  # timer is reset. The default is 1s.
+  backoff.init: 1s
+
+  # The maximum number of seconds to wait before attempting to connect to
+  # Logstash after a network error. The default is 60s.
+  backoff.max: 15s
+
+  # Optional SSL. By default is off.
+  # List of root certificates for HTTPS server verifications
+  #ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+
+  # Certificate for SSL client authentication
+  #ssl.certificate: "/etc/pki/client/cert.pem"
+
+  # Client Certificate Key
+  #ssl.key: "/etc/pki/client/cert.key"
+
+  # The maximum number of events to bulk in a single Logstash request. The
+  # default is 2048.
+  bulk_max_size: 1536
+
+  # The number of seconds to wait for responses from the Logstash server before
+  # timing out. The default is 30s.
+  timeout: 30s
+
+#================================ Processors =====================================
+
+# Configure processors to enhance or manipulate events generated by the beat.
+
+processors:
+  #- add_host_metadata: ~
+  #- add_cloud_metadata: ~
+  - drop_fields:
+      fields: ["ecs.version", "input.type", "agent"]
+
+#================================ Logging =====================================
+
+# Sets log level. The default log level is info.
+# Available log levels are: error, warning, info, debug
+#logging.level: debug
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
+  interval: 24h
+  rotateonstartup: false
+
+# At debug level, you can selectively enable logging only for some components.
+# To enable all selectors use ["*"]. Examples of other selectors are "beat",
+# "publish", "service".
+#logging.selectors: ["*"]
+
+#============================== X-Pack Monitoring ===============================
+# filebeat can export internal metrics to a central Elasticsearch monitoring
+# cluster.  This requires xpack monitoring to be enabled in Elasticsearch.  The
+# reporting is disabled by default.
+
+# Set to true to enable the monitoring reporter.
+monitoring.enabled: true
+
+# Sets the UUID of the Elasticsearch cluster under which monitoring data for this
+# Filebeat instance will appear in the Stack Monitoring UI. If output.elasticsearch
+# is enabled, the UUID is derived from the Elasticsearch cluster referenced by output.elasticsearch.
+monitoring.cluster_uuid: H-TCbuXWRYK7ilGPlB1K2A
+
+# Uncomment to send the metrics to Elasticsearch. Most settings from the
+# Elasticsearch output are accepted here as well.
+# Note that the settings should point to your Elasticsearch *monitoring* cluster.
+# Any setting that is not set is automatically inherited from the Elasticsearch
+# output configuration, so if you have the Elasticsearch output configured such
+# that it is pointing to your Elasticsearch monitoring cluster, you can simply
+# uncomment the following line.
+monitoring.elasticsearch:
+ hosts: ["10.221.1.33:9200"]
+#================================= Migration ==================================
+
+# This allows to enable 6.7 migration aliases
+#migration.6_to_7.enabled: true

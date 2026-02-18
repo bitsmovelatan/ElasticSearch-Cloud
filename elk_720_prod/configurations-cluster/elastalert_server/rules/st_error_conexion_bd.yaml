@@ -1,0 +1,44 @@
+es_host: coordinator
+es_port: 9200
+
+name: st_error_conexion_bd
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: new-logs-*
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 3
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 1
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+  
+  
+filter:
+- query:
+    query_string:
+        query: "org.springframework.jdbc.CannotGetJdbcConnectionException"
+
+alert:
+ - "telegram"
+
+alert_text: "¡Ambiente PRO! \nEl microservicio {} NO PUEDE OBTENER CONEXION CON LA BASE DE DATOS!!"
+alert_text_args: ["app_name"]
+alert_text_type: alert_text_only
+
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001515391114"

@@ -1,0 +1,315 @@
+version: '2.2' 
+services:
+  elasticsearch-master:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: elasticsearch-master
+    environment:
+      - cluster.name=clusterEs
+      - node.name=elasticsearch-master
+      - node.master=true
+      - node.data=false
+      - node.ingest=false
+      - bootstrap.memory_lock=true
+      - cluster.initial_master_nodes=elasticsearch-master
+      - path.repo=/data/snapshot_elk
+      - ES_JAVA_OPTS="-Dlog4j2.formatMsgNoLookups=true"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-data1:/usr/share/elasticsearch/data
+      - snapshot_elk:/data/snapshot_elk
+    ports:
+      - 9200:9200 
+    mem_limit: 2048m
+    cpu_percent: 50
+    cpus: 0.5
+    networks:
+      - elastic
+
+  elasticsearch-d1:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: elasticsearch-d1
+    environment:
+      - cluster.name=clusterEs
+      - node.name=elasticsearch-d1
+      - node.master=false
+      - node.data=true
+      - node.attr.data=hot
+      - bootstrap.memory_lock=true
+      - discovery.seed_hosts=elasticsearch-master
+      - cluster.initial_master_nodes=elasticsearch-master
+      - ES_JAVA_OPTS= "-Xms4096m -Xmx4096m -Dlog4j2.formatMsgNoLookups=true"
+      - path.repo=/data/snapshot_elk
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-data2:/usr/share/elasticsearch/data
+      - snapshot_elk:/data/snapshot_elk
+    mem_limit: 6114m
+    networks:
+      - elastic
+
+  coordinator:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: coordinator
+    environment:
+      - cluster.name=clusterEs
+      - node.name=coordinator
+      - node.master=false
+      - node.data=false
+      - node.attr.my_zone=coordinador
+      - bootstrap.memory_lock=true
+      - discovery.seed_hosts=elasticsearch-master,elasticsearch-d1
+      - cluster.initial_master_nodes=elasticsearch-master
+      - ES_JAVA_OPTS= "-Xms2048m -Xmx2048m -Dlog4j2.formatMsgNoLookups=true"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-data4:/usr/share/elasticsearch/data
+    mem_limit: 3072m
+    mem_reservation: 512m
+    cpu_percent: 50
+    cpus: 0.5
+    networks:
+      - elastic
+
+  kibana:
+    restart: on-failure
+    image: cfrtor/kibana-logtrail-elastalert:7.9.2
+    container_name: kibana
+    environment:
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=elasticsearch:9200
+      - xpack.monitoring.collection.interval=-1
+      - elasticsearch.url=http://elasticsearch:9200
+      - elasticsearch.requestTimeout=90000
+      - elasticsearch.shardTimeout=90000
+      - ES_JAVA_OPTS="-Dlog4j2.formatMsgNoLookups=true"
+    volumes:
+      - ./configuraciones-cluster/kibana/logtrail/logtrail.json:/usr/share/kibana/plugins/logtrail/logtrail.json
+      - ./configuraciones-cluster/kibana/logtrail/main.css:/usr/share/kibana/plugins/logtrail/public/css/main.css
+      - ./configuraciones-cluster/kibana/elastalert/index.js:/usr/share/kibana/plugins/elastalert-kibana-plugin/index.js
+      - kibana-volume:/usr/share/kibana/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - 5601:5601
+    mem_limit: 2048m
+    networks:
+      - elastic
+    links:
+      - coordinator:elasticsearch
+
+  logstash-cloud:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-cloud
+    environment:
+      - node.name=logstash-cloud
+      - http.host=logstash-cloud
+      - http.port=9600
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=elasticsearch:9200
+      - LS_JAVA_OPTS="-Dlog4j2.formatMsgNoLookups=true"
+    volumes:
+      - ./configuraciones-cluster/logstash/cloud/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/cloud/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+      - ./configuraciones-cluster/logstash/cloud/logstash_beats.conf:/usr/share/logstash/pipeline/logstash_beats.conf:rw
+      - ./configuraciones-cluster/logstash/cloud/logstash_odms_beats.conf:/usr/share/logstash/pipeline/logstash_odms_beats.conf:rw
+      - ./configuraciones-cluster/logstash/cloud/logstash_bot.conf:/usr/share/logstash/pipeline/logstash_bot.conf:rw
+      - ./configuraciones-cluster/logstash/cloud/logstash_hub_conn.conf:/usr/share/logstash/pipeline/logstash_hub_conn.conf:rw
+#      - cloud-volume:/usr/share/logstash/data
+    networks:
+      - elastic
+    depends_on:
+      - coordinator
+      - kibana
+    links:
+      - coordinator:elasticsearch
+    ports:
+      - 5000:5000/udp
+      - 5000:5000
+      - 5001:5001
+      - 5002:5002
+      - 5003:5003
+      - 5004:5004
+      - 5006:5006 
+      - 5007:5007         
+      - 9600:9600
+    mem_limit: 3024m
+    mem_reservation: 1024m
+    cpu_percent: 50
+    cpus: 0.5
+    
+  logstashNCAOnPremise:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstashNCAOnPremise
+    environment:
+      - node.name=logstashNCAOnPremise
+      - http.port=9500
+      - http.host=logstashNCAOnPremise
+      - pipeline.workers=4
+      - pipeline.batch.size=1024
+      - pipeline.batch.delay=200
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=elasticsearch:9200
+      - xpack.monitoring.collection.interval=-1
+      - LS_JAVA_OPTS="-Dlog4j2.formatMsgNoLookups=true"
+    volumes:
+      - ./configuraciones-cluster/logstash/kafkaN/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/kafkaN/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    depends_on:
+      - coordinator
+      - kibana
+    links:
+      - coordinator:elasticsearch
+    ports:
+      - 5005:5005
+      - 9500:9500
+    mem_limit: 2048m
+    mem_reservation: 512m
+    cpu_percent: 50
+    cpus: 0.5
+
+  logstash-pi:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-pi
+    environment:
+      - node.name=logstash-pi
+      - http.port=9700
+      - http.host=logstash-pi
+      - pipeline.workers=4
+      - pipeline.batch.size=1024
+      - pipeline.batch.delay=200
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=elasticsearch:9200
+      - xpack.monitoring.collection.interval=-1
+      - LS_JAVA_OPTS="-Dlog4j2.formatMsgNoLookups=true"
+    volumes:
+      - ./configuraciones-cluster/logstash/Pi/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Pi/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    depends_on:
+      - coordinator
+      - kibana
+    links:
+      - coordinator:elasticsearch
+    ports:
+      - 5008:5008
+      - 9700:9700
+    mem_limit: 2048m
+    mem_reservation: 512m
+    cpu_percent: 50
+    cpus: 0.5
+
+#  logstash-qa:
+#    restart: on-failure
+#    image: docker.elastic.co/logstash/logstash:7.9.2
+#    container_name: logstash-qa
+#    environment:
+#      - node.name=logstash-qa
+#      - http.port=9800
+#      - http.host=logstash-qa
+#      - pipeline.workers=4
+#      - pipeline.batch.size=1024
+#      - pipeline.batch.delay=200
+#      - xpack.monitoring.enabled=true
+#      - xpack.monitoring.elasticsearch.hosts=elasticsearch:9200
+#    volumes:
+#      - ./configuraciones-cluster/logstash/qa/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+#      - ./configuraciones-cluster/logstash/qa/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+#    networks:
+#      - elastic
+#    depends_on:
+#      - coordinator
+#      - kibana
+#    links:
+#      - coordinator:elasticsearch
+#    ports:
+#      - 5009:5009
+#      - 9800:9800
+#    mem_limit: 2048m
+#    mem_reservation: 512m
+#    cpu_percent: 50
+#    cpus: 0.5
+
+  apm-server:
+    restart: on-failure
+    image: docker.elastic.co/apm/apm-server:7.9.2
+    container_name: apm-server
+    environment:
+      - apm-server.host=apm-server
+      - apm-server.rum.enabled=true
+      - setup.kibana.host=kibana:5601
+      - output.elasticsearch.hosts=["elasticsearch:9200"]
+      - apm-server.ilm.enabled=true
+      - setup.template.enabled=true
+      - setup.template.overwrite=true
+    networks:
+      - elastic
+    depends_on:
+      - coordinator
+      - kibana
+    ports:
+      - 8200:8200
+    links:
+      - coordinator:elasticsearch
+    mem_limit: 1024m
+    mem_reservation: 512m
+
+  elastalert:
+    restart: on-failure
+    image: bitsensor/elastalert:rubiev
+    container_name: elastalert
+    volumes:
+      - ./configuraciones-cluster/elastalert_server/elastalert.yaml:/opt/elastalert/config.yaml
+      - ./configuraciones-cluster/elastalert_server/elastalert-test.yaml:/opt/elastalert/config-test.yaml
+      - ./configuraciones-cluster/elastalert_server/config.json:/opt/elastalert-server/config/config.json
+      - ./configuraciones-cluster/elastalert_server/config.dev.json:/opt/elastalert-server/config/config.dev.json
+      - ./configuraciones-cluster/elastalert_server/rules:/opt/elastalert/rules
+    ports:
+      - 3030:3030
+      - 3333:3333 
+    mem_limit: 2536m
+    mem_reservation: 256m
+    links:
+      - coordinator:elasticsearch
+    depends_on:
+      - coordinator
+      - kibana
+    networks:
+      - elastic  
+
+volumes:
+  kibana-volume:
+    external: true
+  elastic-data1:
+    external: true 
+  elastic-data2:
+    external: true
+  elastic-data4:
+    external: true
+#  cloud-volume:
+#    external: true
+  snapshot_elk:
+    external: true
+
+networks:
+  elastic:
+    driver: bridge

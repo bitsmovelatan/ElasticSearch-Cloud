@@ -1,0 +1,41 @@
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: NoSpaceOnDivice_STMX2
+index: steeltrader-dev-mx-*
+
+
+type: any
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: 'kubernetes.container.name: "kafka" AND "Caused by: java.io.IOException: No space left on device"'
+
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "telegram"
+
+alert_text: "kafka SIN ESPACIO en DEV \n MS: {} \n Pod Name: {} \n log: {} "
+alert_text_args: ["kubernetes.container.name","kubernetes.pod.name", "message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001515391114"

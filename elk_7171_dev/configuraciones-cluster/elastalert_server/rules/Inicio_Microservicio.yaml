@@ -1,0 +1,32 @@
+es_host: coordinator
+es_port: 9200
+
+name: Inicio Microservicio
+
+type: any
+
+
+index: steeltrader-dev-mx-*
+
+query_key: "message"
+
+
+filter:
+- query:
+    query_string:
+        query: "message: \"Access URLs:\""
+
+
+
+alert_text: "¡Ambiente DEV! \nEl microservicio '{}' inició satisfactoriamente!!"
+alert_text_args: ["app_name"]
+alert_text_type: alert_text_only
+
+alert:
+- "telegram"
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-238374194"
+
+
+

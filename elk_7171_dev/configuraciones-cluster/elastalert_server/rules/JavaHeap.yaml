@@ -1,0 +1,23 @@
+es_host: coordinator
+es_port: 9200
+
+name: JavaHeap
+
+type: any
+
+index: steeltrader-dev-mx-*
+filter:
+- query:
+    query_string:
+        query: "stack_trace: \"java.lang.OutOfMemoryError: Java heap space\""
+
+alert:
+- "telegram"
+
+alert_text: "¡Ambiente DEV! \nEl microservicio '{}' Error Out Off Memory!!"
+alert_text_args: ["app_name"]
+alert_text_type: alert_text_only
+
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001180571827"

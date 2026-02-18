@@ -1,0 +1,36 @@
+es_host: coordinator
+es_port: 9200
+
+name: DHL-KafkaServer-Startup
+
+type: frequency
+
+index: nca-hub-conn-*
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 10
+
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  minutes: 30
+filter:
+- query:
+    query_string:
+         query: "message: \"kafka.common.InconsistentClusterIdException\""
+
+alert:
+- "ms_teams"
+
+alert_text: | 
+  	    Kafka Error InconsistentClusterIdException PROD\n MS: {} \n Pod Name: {} \n log: {} !! 
+     [Ver deploy en Kibana](http://10.221.1.34:5601/app/logtrail#/?q=kafka.common.InconsistentClusterIdException&h=kafka&t=Now&i=nca-hub-conn-*&_g=())
+
+alert_text_args: ["kubernetes.labels.app", "kubernetes.pod.name","kubernetes.container.name"]
+alert_text_type: alert_text_only
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/87e11afa276642d2a544dad723d10b8d/b55936b3-d075-489f-a562-d826ac699863"
+ms_teams_alert_summary: "Kafka Error InconsistentClusterIdException PROD!"
+
+

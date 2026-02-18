@@ -1,0 +1,119 @@
+version: '2.2'
+services:
+  logstash-pro:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-pro
+    environment:
+      - node.name=logstash-pro
+      - http.port=9504
+      - http.host=logstash-pro
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["http://10.190.169.15:9200"]
+      - LS_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    volumes:
+      - ./configuraciones-cluster/logstash/ls-prod/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/ls-prod/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic-ls
+    ports:
+      - 5001:5001
+      - 9504:9504
+
+  logstash-uni:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-uni
+    environment:
+      - node.name=logstash-uni
+      - http.port=9507
+      - http.host=logstash-uni
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+      - LS_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    volumes:
+      - ./configuraciones-cluster/logstash/ls-uni/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/ls-uni/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic-ls
+    ports:
+      - 5002:5002
+      - 9507:9507
+
+  #logstash-red:
+  #  restart: on-failure
+  #  image: docker.elastic.co/logstash/logstash:7.9.2
+  #  container_name: logstash-red
+  #  environment:
+  #    - node.name=logstash-red
+  #    - http.port=9508
+  #    - http.host=logstash-red
+  #    - pipeline.workers=4
+  #    - pipeline.batch.size=2048
+  #    - pipeline.batch.delay=50
+  #    - xpack.monitoring.enabled=true
+  #    - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+  #  volumes:
+  #    - ./configuraciones-cluster/logstash/ls-red/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+  #    - ./configuraciones-cluster/logstash/ls-red/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+  #  networks:
+  #    - elastic-ls
+  #  ports:
+  #    - 5008:5008
+  #    - 9508:9508
+
+  #logstash-sch:
+  #  restart: on-failure
+  #  image: docker.elastic.co/logstash/logstash:7.9.2
+  #  container_name: logstash-sch
+  #  environment:
+  #    - node.name=logstash-sch
+  #    - http.port=9509
+  #    - http.host=logstash-sch
+  #    - pipeline.workers=4
+  #    - pipeline.batch.size=2048
+  #    - pipeline.batch.delay=50
+  #    - xpack.monitoring.enabled=true
+  #    - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+  #  volumes:
+  #    - ./configuraciones-cluster/logstash/ls-sch/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+  #    - ./configuraciones-cluster/logstash/ls-sch/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+  #  networks:
+  #    - elastic-ls
+  #  ports:
+  #    - 5009:5009
+  #    - 9509:9509
+
+  logstash-ofa:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-ofa
+    environment:
+      - node.name=logstash-ofa
+      - http.port=9505
+      - http.host=logstash-ofa
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+      - LS_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    volumes:
+      - ./configuraciones-cluster/logstash/N5/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/N5/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic-ls
+    ports:
+      - 5004:5004
+      - 9505:9505
+
+
+networks:
+  elastic-ls:
+    driver: bridge

@@ -1,0 +1,22 @@
+es_host: coordinator
+es_port: 9200
+
+name: reinicio apps nca
+
+type: any
+
+index: nca-dev-mx-*
+filter:
+- query:
+    query_string:
+        query: "mensaje: \"Contexto de spring inicializado\""
+
+alert:
+- "telegram"
+
+alert_text: "¡Desarrollo MX! \nLa aplicacion  '{0}' \ndel Nodo '{1}' \nse reinició satisfactoriamente!!"
+alert_text_args: ["frente","host.name"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1510933720:AAEz9wxMIhcTjPGmRhINqzIgQ4sSSCEKdFk"
+telegram_room_id: "-1001217770721"

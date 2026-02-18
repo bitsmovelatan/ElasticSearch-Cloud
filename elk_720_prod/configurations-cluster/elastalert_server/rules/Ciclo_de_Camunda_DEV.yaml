@@ -1,0 +1,49 @@
+# (Required)
+# Rule name, must be unique
+name: "Ciclo_de_Camunda_DEV"
+is_enabled : false
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: "new-logs-*"
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 5
+
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 1
+  
+realert: 
+    minutes: 60
+
+query_key: "LOGHEADER"
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: "message:  \" No se encontró flow activo con el nombre \" "
+
+
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+ - "telegram"
+
+alert_text: "Alerta ciclo de camunda PRO \n MS: {} \n LOGHEADER: \n {} "
+alert_text_args: ["app_name","LOGHEADER"]
+alert_text_type: alert_text_only
+
+
+telegram_bot_token: 699760992:AAErPBNd4kiQFs3X4tCm3pcXSlm7QNPSjWA
+telegram_room_id: "-1001180571827"

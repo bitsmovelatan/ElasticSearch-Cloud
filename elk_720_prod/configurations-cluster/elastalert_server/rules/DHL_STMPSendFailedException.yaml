@@ -1,0 +1,56 @@
+# Alert when there is a sudden spike in the volume of events
+
+
+# (Optional)
+# Elasticsearch host
+es_host: coordinator
+
+es_port: 9200
+
+name: DHL_STMPSendFailedException
+
+index: nca-hub-conn-*
+
+type: any
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+
+filter:
+- query:
+    query_string:
+         query: 'kubernetes.container.name: "dhl-transportistas" AND message: "EVENT=CARTA-PORTE" AND message: "com.sun.mail.smtp.SMTPSendFailedException"'
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "ms_teams"
+- "email"
+
+alert_text: "¡Ambiente PROD!!! \n EVENT=CARTA-PORTE: Error en el envio de email ! \n " 
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/33a146157701493bab4ea55378841897/b55936b3-d075-489f-a562-d826ac699863"
+ms_teams_alert_summary: "¡Error en el envio de email CARTA-PORTE PRO!"
+ms_teams_alert_fixed_width: true
+ms_teams_theme_color: "#ff0000"
+
+
+from_addr: "elastalert@ternium.com"
+email: "c.ed1go@tessa.com.uy"
+alert_subject: "Issue {0} occurred at {1}"
+alert_subject_args:
+- issue.name
+- "@timestamp"
+- "email"
+from_addr: "elastalert@ternium.com"
+email: "c.mibla@tessa.com.uy"
+
+from_addr: "elastalert@ternium.com"
+email: "c.mancab@tessa.com.uy"
+

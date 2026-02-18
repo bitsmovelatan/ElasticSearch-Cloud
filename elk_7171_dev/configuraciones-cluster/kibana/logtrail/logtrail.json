@@ -1,0 +1,434 @@
+{
+  "version": 2,
+  "index_patterns": [
+    {
+      "es": {
+        "default_index": "steeltrader-dev-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "app_name",
+          "message": "message"
+        },
+        "message_format": " {{{java_class}}} : {{{LOGHEADER}}} - {{{message}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "level",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff ",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-hub-conn-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "level",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff ",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+        {
+      "es": {
+        "default_index": "nca-dhl-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "app_name",
+          "message": "mensaje_datos"
+        },
+        "message_format": "{{{java_class}}} : {{{thread_content}}} - {{{mensaje_datos}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "level",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff ",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-pi-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{nodo}}} : {{{hash}}} - {{{id_transaccion}}} - {{{java_class}}} - {{{mensaje}}}\n{{{excepcion_mensaje}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-dev-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{nodo}}} : {{{hash}}} - {{{id_transaccion}}} - {{{java_class}}} - {{{mensaje}}}\n{{{excepcion_mensaje}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-otroslogs-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{host.name}}} : {{{hash}}} - {{{id_transaccion}}} - {{{java_class}}} - {{{mensaje}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "odms-logs-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{LOGHEADER}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      }
+    },
+    {
+      "es": {
+        "default_index": "filebeat-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{LOGHEADER}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      }
+    },
+    {
+      "es": {
+        "default_index": "metricbeat-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "app_name",
+          "message": "message"
+        },
+        "message_format": " {{{java_class}}} : {{{LOGHEADER}}} - {{{message}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "level",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff ",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "slabtracer-logs-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{LOGHEADER}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      }
+    },
+    {
+      "es": {
+        "default_index": "inspector-logs-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{LOGHEADER}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      }
+    },
+    {
+      "es": {
+        "default_index": "ncalite-logs-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "kubernetes.container.name",
+          "message": "message"
+        },
+        "message_format": " {{{kubernetes.container.name}}} : {{{message}}}",
+        "keyword_suffix": "keyword"
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-subsworkload-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@fecha",
+          "display_timestamp": "@fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{host.name}}} : {{{hash}}} - {{{id_transaccion}}} - {{{mensaje}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "ing-nca-dev-mx-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{nodo}}} : {{{hash}}} - {{{id_transaccion}}} - {{{java_class}}} - {{{mensaje}}}\n{{{excepcion_mensaje}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    }
+  ]
+}

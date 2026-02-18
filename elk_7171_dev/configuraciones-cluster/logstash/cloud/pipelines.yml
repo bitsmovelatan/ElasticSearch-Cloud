@@ -1,0 +1,12 @@
+# This file is where you define your pipelines. You can define multiple. For more information on multiple pipelines, see the documentation:
+#   https://www.elastic.co/guide/en/logstash/current/multiple-pipelines.html
+- pipeline.id: system_logs
+  path.config: "/usr/share/logstash/pipeline/logstash.conf" 
+- pipeline.id: filebeat_cloud
+  path.config: "/usr/share/logstash/pipeline/logstash_beats.conf"
+- pipeline.id: filebeat_odms
+  path.config: "/usr/share/logstash/pipeline/logstash_odms_beats.conf"
+- pipeline.id: msbot_logs
+  path.config: "/usr/share/logstash/pipeline/logstash_bot.conf"
+- pipeline.id: dhl_logs
+  path.config: "/usr/share/logstash/pipeline/logstash_hub_conn.conf"

@@ -1,0 +1,48 @@
+
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: "Documento disponible para aceptar"
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "any"
+
+# (Required)
+# Index to search, wildcard supported
+index: new-logs-*
+
+
+query_key: "message"
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: "app_name: \"EMBARQUE\" "
+- query:
+    query_string:
+      query: "message:  \"Se cargó un documento y está disponible para aceptar:\""
+
+
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "telegram"
+
+alert_text: "{}"
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001505984904"

@@ -1,0 +1,51 @@
+
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: "Steeltrader Exceptions"
+
+type: frequency
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 1
+
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  days: 1
+  
+realert:
+  days: 1
+
+index: new-logs-*
+
+query_key: "message"
+
+
+# (Required)
+filter:
+- query:
+    query_string:
+         query: "message: \"The server appserver appears to be offline.\" OR message: \"value too large for column\""  
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "telegram"
+
+alert_text: "appName:{} ,EVENT:{} ,TRXID:{} , message:{}"
+alert_text_args: ["app_name" ,"EVENT" ,"TRXID", "stack_trace"]
+alert_text_type: alert_text_only
+
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001515391114"

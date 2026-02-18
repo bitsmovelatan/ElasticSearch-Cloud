@@ -1,0 +1,22 @@
+es_host: coordinator
+es_port: 9200
+
+name: Inicio Microservicio
+
+type: any
+
+index: new-logs-*
+filter:
+- query:
+    query_string:
+        query: "message: \"Access URLs:\""
+
+alert:
+- "telegram"
+
+alert_text: "¡Ambiente DEV! \nEl microservicio '{}' inició satisfactoriamente!!"
+alert_text_args: ["app_name"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "699760992:AAErPBNd4kiQFs3X4tCm3pcXSlm7QNPSjWA"
+telegram_room_id: "-238374194"

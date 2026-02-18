@@ -1,0 +1,55 @@
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: "ST_STORAGE"
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: new-logs-*
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 1
+
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 1
+  
+realert:
+  hours: 1  
+
+query_key: "message"
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: "message:  \"Insufficient Storage\""
+
+
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+ - "telegram"
+
+alert_text: "Insufficient Storage  MS: {} ,EVENT:{} ,TRXID:{}"
+alert_text_args: ["app_name" ,"EVENT" ,"TRXID"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001515391114"

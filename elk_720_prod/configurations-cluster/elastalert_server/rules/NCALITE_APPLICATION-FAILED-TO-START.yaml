@@ -1,0 +1,45 @@
+es_host: coordinator
+es_port: 9200
+
+name: APPLICATION FAILED TO START
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: ncalite-logs-*
+
+query_key: "kubernetes.container.name"  
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 3
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 1
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+  
+filter:
+- query:
+    query_string:
+        query: "message: \"APPLICATION FAILED TO START\""
+
+alert:
+- "ms_teams"
+
+alert_text: "¡Ambiente DEV! El microservicio {0} NO PUEDE INICIAR !!  [Ver ERROR en Kibana](http://10.221.1.33:5601/app/logtrail#/?t=Now&i=ncalite-logs-*&h={2}&q=kubernetes.pod.name:%22{1}%22)  Descripcion: {3}"
+alert_text_args: ["kubernetes.labels.app","kubernetes.pod.name","kubernetes.container.name", "message"]
+alert_text_type: alert_text_only
+
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/484d95cd-1a90-48e1-a793-0c90089d36a8@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/908f7f5db7b14fd3acdfa573b9218ee7/4b28bd4e-c3c7-465d-8d31-c3f5831605de"
+ms_teams_alert_summary: "¡DEV APPLICATION FAILED TO START!"

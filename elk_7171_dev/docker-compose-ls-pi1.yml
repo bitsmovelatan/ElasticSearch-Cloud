@@ -1,0 +1,50 @@
+version: '2.2'
+services:
+  logstash-pi-apt:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstash-pi-apt
+    environment:
+      - node.name=logstash-pi-apt
+      - http.port=9701
+      - http.host=logstash-pi-apt
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Pi/apt/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Pi/apt/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5010:5010
+      - 9701:9701
+
+  logstash-pi-ofa:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstash-pi-ofa
+    environment:
+      - node.name=logstash-pi-ofa
+      - http.port=9702
+      - http.host=logstash-pi-ofa
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Pi/ofa/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Pi/ofa/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5009:5009
+      - 9702:9702
+
+networks:
+  elastic:
+    driver: bridge
+

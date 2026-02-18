@@ -1,0 +1,175 @@
+version: '2.2' 
+services:
+  elasticsearch-master:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: elasticsearch-master
+    environment:
+      - cluster.name=clusterEs
+      - node.name=elasticsearch-master
+      - node.master=true
+      - node.data=false
+      - node.ingest=false
+      - bootstrap.memory_lock=true
+      - cluster.initial_master_nodes=elasticsearch-master
+      - path.repo=/data/docker_volumes/elastic-snapshot
+      - ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-master:/usr/share/elasticsearch/data
+      - elastic-snapshot:/data/docker_volumes/elastic-snapshot
+    ports:
+      - 9200:9200
+    mem_limit: 2048m
+    networks:
+      - elastic
+
+  elasticsearch-d1:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: elasticsearch-d1
+    environment:
+      - cluster.name=clusterEs
+      - node.name=elasticsearch-d1
+      - node.master=false
+      - node.data=true
+      - node.attr.data=hot
+      - bootstrap.memory_lock=true
+      - discovery.seed_hosts=elasticsearch-master,elasticsearch-d2
+      - cluster.initial_master_nodes=elasticsearch-master
+      - ES_JAVA_OPTS= -Xms4096m -Xmx4096m -Dlog4j2.formatMsgNoLookups=true
+      - path.repo=/data/docker_volumes/elastic-snapshot
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-data1:/usr/share/elasticsearch/data
+      - elastic-snapshot:/data/docker_volumes/elastic-snapshot
+    mem_limit: 8192m
+    networks:
+      - elastic
+
+  elasticsearch-d2:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: elasticsearch-d2
+    environment:
+      - cluster.name=clusterEs
+      - node.name=elasticsearch-d2
+      - node.master=false
+      - node.data=true
+      - node.attr.data=hot
+      - bootstrap.memory_lock=true
+      - discovery.seed_hosts=elasticsearch-master,elasticsearch-d1
+      - cluster.initial_master_nodes=elasticsearch-master   
+      - ES_JAVA_OPTS= -Xms4096m -Xmx4096m -Dlog4j2.formatMsgNoLookups=true
+      - path.repo=/data/docker_volumes/elastic-snapshot
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-data2:/usr/share/elasticsearch/data
+      - elastic-snapshot:/data/docker_volumes/elastic-snapshot
+    mem_limit: 8192m
+    networks:
+      - elastic
+
+
+  coordinator:
+    restart: on-failure
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.2
+    container_name: coordinator
+    environment:
+      - cluster.name=clusterEs
+      - node.name=coordinator
+      - node.master=false
+      - node.data=false
+      - node.attr.my_zone=coordinador
+      - bootstrap.memory_lock=true
+      - discovery.seed_hosts=elasticsearch-master,elasticsearch-d1,elasticsearch-d2
+      - cluster.initial_master_nodes=elasticsearch-master
+      - ES_JAVA_OPTS= -Xms3072m -Xmx3072m -Dlog4j2.formatMsgNoLookups=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - elastic-coordinate:/usr/share/elasticsearch/data
+    mem_limit: 4096m
+    networks:
+      - elastic
+
+  kibana:
+    restart: on-failure
+    image: cfrtor/kibana-logtrail-elasticsearch:7.9.2
+    container_name: kibana
+    environment:
+      #- server.name=kibana
+      #- server.host="0"      
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["http://elasticsearch:9200"]
+      - elasticsearch.hosts=["http://elasticsearch:9200"]
+      - elasticsearch.requestTimeout=120000
+      - elasticsearch.shardTimeout=120000
+      - ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+      #- xpack.monitoring.ui.container.elasticsearch.enabled=true
+      #- xpack.monitoring.ui.container.logstash.enabled=true
+    volumes:
+      - ./configuraciones-cluster/kibana/logtrail/logtrail.json:/usr/share/kibana/plugins/logtrail/logtrail.json
+      - ./configuraciones-cluster/kibana/logtrail/main.css:/usr/share/kibana/plugins/logtrail/public/css/main.css
+      - ./configuraciones-cluster/kibana/elastalert/index.js:/usr/share/kibana/plugins/elastalert-kibana-plugin/index.js
+      - elastic-kibana:/usr/share/kibana/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - 5601:5601
+    networks:
+      - elastic
+    links:
+      - coordinator:elasticsearch
+
+  elastalert:
+    restart: on-failure
+    image: bitsensor/elastalert:rubiev
+    container_name: elastalert
+    volumes:
+      - ./configuraciones-cluster/elastalert_server/elastalert.yaml:/opt/elastalert/config.yaml
+      - ./configuraciones-cluster/elastalert_server/elastalert-test.yaml:/opt/elastalert/config-test.yaml
+      - ./configuraciones-cluster/elastalert_server/config.json:/opt/elastalert-server/config/config.json
+      - ./configuraciones-cluster/elastalert_server/config.dev.json:/opt/elastalert-server/config/config.dev.json
+      - ./configuraciones-cluster/elastalert_server/rules:/opt/elastalert/rules
+    ports:
+      - 3030:3030
+      - 3333:3333
+    links:
+      - coordinator:elasticsearch
+    depends_on:
+      - coordinator
+      - kibana
+    networks:
+      - elastic
+
+volumes:
+  elastic-kibana:
+    external: true
+  elastic-master:
+    external: true
+  elastic-coordinate:
+    external: true
+  elastic-data1:
+    external: true
+  elastic-data2:
+    external: true
+  elastic-snapshot:
+    external: true
+
+networks:
+  elastic:
+    driver: bridge

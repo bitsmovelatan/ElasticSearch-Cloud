@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "index_patterns": [
+    {
+      "es": {
+        "default_index": "nca-mx-ss-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 10,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 1000,
+      "default_search": "frente:red AND nodo:hylua723",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{nodo}}} : {{{hash}}} - {{{id_transaccion}}} - {{{system_event}}} - {{{mensaje}}}\n{{{excepcion_mensaje}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-mx-test-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 1,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 1000,
+      "default_search": "frente:red AND host.name:hylua723",
+      "fields": {
+        "mapping": {
+          "timestamp": "fecha",
+          "display_timestamp": "fecha",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{host.name}}} : {{{hash}}} - {{{id_transaccion}}} - {{{system_event}}} - {{{mensaje}}}\n{{{excepcion_mensaje}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    },
+    {
+      "es": {
+        "default_index": "nca-mx-ol-*"
+      },
+      "tail_interval_in_seconds": 10,
+      "es_index_time_offset_in_seconds": 0,
+      "display_timezone": "local",
+      "display_timestamp_format": "MMM DD HH:mm:ss.SSS",
+      "max_buckets": 500,
+      "default_time_range_in_days": 0,
+      "max_hosts": 100,
+      "max_events_to_keep_in_viewer": 5000,
+      "default_search": "",
+      "fields": {
+        "mapping": {
+          "timestamp": "@timestamp",
+          "display_timestamp": "@timestamp",
+          "hostname": "frente",
+          "message": "mensaje"
+        },
+        "message_format": " {{{host.name}}} : {{{hash}}} - {{{id_transaccion}}} - {{{system_event}}} - {{{mensaje}}}\n{{{stack_trace}}}",
+        "keyword_suffix": "keyword",
+        "secondary_sort_field": "log.offset"
+      },
+      "color_mapping": {
+        "field": "criticidad",
+        "mapping": {
+          "ERROR": "#ff0000",
+          "WARN": "#ff8000",
+          "INFO": "#ffffff",
+          "DEBUG": "#ffb90f",
+          "TRACE": "#b2cbe5"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+version: '2.2'
+services:
+  logstash-pi-lin:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-pi-lin
+    environment:
+      - node.name=logstash-pi-lin
+      - http.port=9703
+      - http.host=logstash-pi-lin
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Pi/lin/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Pi/lin/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5011:5011
+      - 9703:9703
+
+  logstash-pi-uni:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-pi-uni
+    environment:
+      - node.name=logstash-pi-uni
+      - http.port=9704
+      - http.host=logstash-pi-uni
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Pi/uni/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Pi/uni/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5012:5012
+      - 9704:9704
+
+networks:
+  elastic:
+    driver: bridge
+

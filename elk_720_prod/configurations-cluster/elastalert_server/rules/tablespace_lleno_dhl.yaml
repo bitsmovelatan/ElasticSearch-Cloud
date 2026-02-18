@@ -1,0 +1,38 @@
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: "Tablespace lleno PROD"
+index: nca-hub-conn-*
+
+type: any
+
+query_key: "kubernetes.container.name"
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: '"ORA-01691"'
+
+
+# (Required)
+# The alert is use when a match is found
+alert:
+- "ms_teams"
+
+alert_text: |
+    Alerta Error de tablespace lleno PROD! MS: {} Pod Name: {} Message: {}
+     [Ver deploy en Kibana](http://10.221.1.34:5601/app/logtrail#/?q=ORA-01691&h={2}t=Now&i=nca-hub-conn-*&_g=())
+
+alert_text_args: ["kubernetes.container.name","kubernetes.pod.name","message"]
+alert_text_type: alert_text_only
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/33a146157701493bab4ea55378841897/b55936b3-d075-489f-a562-d826ac699863"
+ms_teams_alert_summary: "¡Tablespace lleno PROD!"

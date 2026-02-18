@@ -1,0 +1,50 @@
+# (Optional)
+# Elasticsearch host
+es_host: "coordinator"
+
+# (Optional)
+# Elasticsearch port
+es_port: 9200
+
+# (Required)
+# Rule name, must be unique
+name: "devNca_Service_Invocation_Ofa"
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: "nca-dev-mx-*"
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 2
+
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 4
+  
+# (Required)
+filter:
+- query: 
+    query_string:
+      query: "mensaje_datos:  \"Ejecuta after44ServiceInvocation\"  AND frente: \"ofa\" "
+      
+    
+  
+
+# (Required)
+# The alert is use when a match is found
+alert:
+ - "telegram"
+
+alert_text: "Alerta Subsistemas \n frente: {0} \n mensaje: {1}"
+alert_text_args: ["frente","mensaje_datos"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "529097483:AAGwI-v1IcqJeSGek2qnXhf3RwB0O3cR9jc"
+telegram_room_id: "-309028464"

@@ -1,0 +1,39 @@
+
+es_host: coordinator
+es_port: 9200
+
+name: NoSpaceOnDivice_DHL
+
+# (Required)
+# Index to search, wildcard supported
+index: nca-hub-conn-*
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+
+type: any
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+
+# (Required)
+filter:
+- query:
+    query_string:
+      query: 'kubernetes.container.name: "kafka" AND "Caused by: java.io.IOException: No space left on device"'
+
+
+alert:
+- "ms_teams"
+
+alert_text: "kafka SIN ESPACIO en DEV \n MS: {} \n Pod Name: {} \n log: {} "
+alert_text_args: ["kubernetes.container.name","kubernetes.pod.name", "message"]
+alert_text_type: alert_text_only
+
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/c70a1e4b3c7d47a79fa49a3e6f3ca473/4b28bd4e-c3c7-465d-8d31-c3f5831605de"
+ms_teams_alert_summary: "¡NoSpaceOnDeviceError DEV!"

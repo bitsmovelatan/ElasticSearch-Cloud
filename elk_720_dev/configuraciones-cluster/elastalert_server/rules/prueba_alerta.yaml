@@ -1,0 +1,23 @@
+es_host: coordinator
+es_port: 9200
+
+name: prueba_alerta
+
+type: any
+
+index: nca-dev-mx-*
+filter:
+- query:
+    query_string:
+        query: "mensaje: \"Contexto de spring inicializado\""
+
+alert:
+- "ms_teams"
+
+alert_text: "¡Ambiente DEV! \nEl microservicio '{}' Reinicio Microservicio Dev!!"
+alert_text_args: ["app_name"]
+alert_text_type: alert_text_only
+
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/14a0fbbd-2b6e-410a-8753-0bb8fe7c6cf6@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/a45ba03f7a694962bfa477fc88b26e06/1625f659-1935-4615-984a-93e2bba22d10"
+ms_teams_alert_summary: "¡Reinicio Microservicio DEV!"

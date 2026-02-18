@@ -1,0 +1,32 @@
+
+es_host: coordinator
+es_port: 9200
+
+name: DiskSpaceUsage_WARN
+
+# (Required)
+# Index to search, wildcard supported
+index: disk-usage-alert-*
+
+type: any
+
+realert:
+    hours: 24
+    
+exponential_realert:
+    hours: 12
+# (Required)
+filter:
+- query:
+    query_string:
+      query: 'level: "WARN"'
+
+alert:
+- "ms_teams"
+
+alert_text: ": Level: {} ! message: {}" 
+alert_text_args: ["level","message"]
+alert_text_type: alert_text_only
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/73882b3097094c2d95db5de09e42ba65/b55936b3-d075-489f-a562-d826ac699863"
+ms_teams_alert_summary: "¡Disk Space Used!"

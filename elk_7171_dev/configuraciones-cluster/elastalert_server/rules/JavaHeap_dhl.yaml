@@ -1,0 +1,47 @@
+es_host: coordinator
+es_port: 9200
+
+name: JavaHeap_dhl
+
+# (Required)
+# Type of alert.
+# the frequency rule type alerts when num_events events occur with timeframe time
+type: "frequency"
+
+# (Required)
+# Index to search, wildcard supported
+index: nca-hub-conn-*
+
+# (Required, frequency specific)
+# Alert when this many documents matching the query occur within a timeframe
+num_events: 3
+# (Required, frequency specific)
+# num_events must occur within this amount of time to trigger an alert
+timeframe:
+  hours: 1
+
+realert:
+    minutes: 30
+    
+exponential_realert:
+    hours: 12
+
+query_key: "kubernetes.container.name"
+  
+filter:
+- query:
+    query_string:
+        query: "java.lang.OutOfMemoryError: Java heap space"
+
+alert:
+- "ms_teams"
+
+alert_text: | 
+    ¡Ambiente DEV! 
+    El microservicio {} OutOfMemoryError!!
+alert_text_args: ["kubernetes.labels.app"]
+alert_text_type: alert_text_only
+
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/c70a1e4b3c7d47a79fa49a3e6f3ca473/4b28bd4e-c3c7-465d-8d31-c3f5831605de"
+ms_teams_alert_summary: "¡OutOfMemoryError DEV!"

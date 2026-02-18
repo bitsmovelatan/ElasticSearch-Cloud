@@ -1,0 +1,26 @@
+es_host: coordinator
+es_port: 9200
+name: "Nuevo Packing list cargado"
+type: "any"
+
+index: new-logs-*
+
+query_key: "message"
+
+filter:
+- query:
+    query_string:
+      query: "app_name: \"MATERIAL\" "
+- query:
+    query_string:
+      query: "message: \"Nuevo Packing list cargado\"" 
+
+alert:
+- "telegram"
+
+alert_text: "{}"
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001683926753"

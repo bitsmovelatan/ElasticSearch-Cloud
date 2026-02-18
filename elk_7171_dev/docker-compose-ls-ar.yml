@@ -1,0 +1,68 @@
+version: '2.2' 
+services:    
+  logstashNCAOnPremiseAr:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstashNCAOnPremiseAr
+    environment:
+      - node.name=logstashNCAOnPremiseAr
+      - http.host=logstashNCAOnPremiseAr
+      - http.port=9800
+      - pipeline.workers=4
+      - pipeline.batch.size=1024
+      - pipeline.batch.delay=200
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+      - ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    volumes:
+      - ./configuraciones-cluster/logstash/ar/onPremise/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/ar/onPemise/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+      - nca-volume:/usr/share/logstash/data
+    networks:
+      - elasticAr
+    ports:
+      - 5014:5014
+      - 9800:9800
+    mem_limit: 2048m
+    mem_reservation: 512m
+    cpu_percent: 50
+    cpus: 0.5
+
+  logstashPiAr:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstashPiAr
+    environment:
+      - node.name=logstashPiAr
+      - http.host=logstashPiAr
+      - http.port=9900      
+      - pipeline.workers=4
+      - pipeline.batch.size=1024
+      - pipeline.batch.delay=200
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.221.1.33:9200"]
+      - ES_JAVA_OPTS=-Dlog4j2.formatMsgNoLookups=true
+    volumes:
+      - ./configuraciones-cluster/logstash/ar/pi/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/ar/pi/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+      - pi-volume:/usr/share/logstash/data      
+    networks:
+      - elasticAr
+    ports:
+      - 5015:5015
+      - 9900:9900
+    mem_limit: 2048m
+    mem_reservation: 512m
+    cpu_percent: 50
+    cpus: 0.5
+
+volumes:
+  nca-volume:
+    external: true
+  pi-volume:
+    external: true
+
+
+networks:
+  elasticAr:
+    driver: bridge

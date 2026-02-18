@@ -1,0 +1,1001 @@
+###################### Filebeat Configuration Example #########################
+
+# This file is an example configuration file highlighting only the most common
+# options. The filebeat.reference.yml file from the same directory contains all the
+# supported options with more comments. You can use it as a reference.
+#
+# You can find the full configuration reference here:
+# https://www.elastic.co/guide/en/beats/filebeat/index.html
+
+# For more available modules and options, please see the filebeat.reference.yml sample
+# configuration file.
+
+#=========================== Filebeat inputs =============================
+
+filebeat.inputs:
+
+# Each - is an input. Most options can be set at the input level, so
+# you can use different inputs for various configurations.
+# Below are the input specific configurations.
+
+##API
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/api/tespi/wl/subsistema.log
+    - /logs/api/tespi/wl/subsistema.log.1
+    - /logs/api/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: api
+    nodo: tesua304
+  tags: ["subsistema","pimx","api"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/api/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: api
+#  tags: ["subsworkload","pimx","api"]
+#  fields_under_root: true
+
+##APT
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/apt/tespi/wl/subsistema.*
+#     - /logs/apt/tespi/wl/subsistema.log.1
+#     - /logs/apt/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: apt
+    nodo: tesua304
+  tags: ["subsistema","pimx","apt"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/apt/tespi/wl/subsWorkLoad_apt.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: apt
+#  tags: ["subsworkload","pimx","apt"]
+#  fields_under_root: true
+
+##CAM
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cam/tespi/wl/subsistema.log
+    - /logs/cam/tespi/wl/subsistema.log.1
+    - /logs/cam/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: cam
+    nodo: tesua304
+  tags: ["subsistema","pimx","cam"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cam/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: cam
+#  tags: ["subsworkload","pimx","cam"]
+#  fields_under_root: true
+
+##CIL
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cil/tespi/subsistema.log
+    - /logs/cil/tespi/subsistema.log.1
+    - /logs/cil/tespi/subsistema.log.2  
+  fields:
+    ambiente: PruebasIntegrales
+    frente: cil
+    nodo: tesua304
+  tags: ["subsistema","pimx","cil"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cil/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: cil
+#  tags: ["subsworkload","pimx","cil"]
+#  fields_under_root: true
+
+##CLD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cld/tespi/wl/subsistema.log
+    - /logs/cld/tespi/wl/subsistema.log.1
+    - /logs/cld/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: cld
+    nodo: tesua304
+  tags: ["subsistema","pimx","cld"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cld/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: cld
+#  tags: ["subsworkload","pimx","cld"]
+#  fields_under_root: true
+
+##CMI
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cmi/tespi/wl/subsistema.log
+    - /logs/cmi/tespi/wl/subsistema.log.1
+    - /logs/cmi/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: cmi
+    nodo: tesua304
+  tags: ["subsistema","pimx","cmi"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cmi/tespi/wl/subsWorkLoad_cmi.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: cmi
+#  tags: ["subsworkload","pimx","cmi"]
+#  fields_under_root: true
+
+##DWH
+- type: log
+  enabled: true
+  paths:
+    - /logs/dwh/tespi/wl/dwh.log
+    - /logs/dwh/tespi/wl/dwh.log.1
+    - /logs/dwh/tespi/wl/dwh.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: dwh
+    nodo: tesua304
+  tags: ["subsistema","pimx","dwh"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/dwh/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: dwh
+#  tags: ["subsworkload","pimx","dwh"]
+#  fields_under_root: true
+
+##FLU
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/flu/tespi/wl/subsistema.log
+    - /logs/flu/tespi/wl/subsistema.log.1
+    - /logs/flu/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: flu
+    nodo: tesua304
+  tags: ["subsistema","pimx","flu"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/flu/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: flu
+#  tags: ["subsworkload","pimx","flu"]
+#  fields_under_root: true
+
+##IYD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/iyd/tespi/wl/subsistema.log
+    - /logs/iyd/tespi/wl/subsistema.log.1
+    - /logs/iyd/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: iyd
+    nodo: tesua304
+  tags: ["subsistema","pimx","iyd"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/iyd/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: iyd
+#  tags: ["subsworkload","pimx","iyd"]
+#  fields_under_root: true
+
+##LAB
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/lab/tespi/wl/subsistema.log
+    - /logs/lab/tespi/wl/subsistema.log.1
+    - /logs/lab/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: lab
+    nodo: tesua304
+  tags: ["subsistema","pimx","lab"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lab/tespi/wl/subsWorkLoad_lab.log*
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: lab
+#  tags: ["subsworkload","pimx","lab"]
+#  fields_under_root: true
+
+# ##LIN
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/lin/tespi/wl/subsistema.*
+#     - /logs/lin/tespi/wl/subsistema.log.1
+#     - /logs/lin/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: lin
+    nodo: tesua304
+  tags: ["subsistema","pimx","lin"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lin/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: lin
+#  tags: ["subsworkload","pimx","lin"]
+#  fields_under_root: true
+
+##MCA
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mca/tespi/wl/mca.log
+#    - /logs/mca/tespi/wl/mca.log.1
+#    - /logs/mca/tespi/wl/mca.log.2
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: mca
+#  tags: ["subsistema","pimx","mca"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#   harvester_limit: 100
+#  close_inactive: 1m
+  
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mca/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: mca
+#  tags: ["subsworkload","pimx","mca"]
+#  fields_under_root: true
+
+##MOD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/mod/tespi/wl/subsistema.log
+    - /logs/mod/tespi/wl/subsistema.log.1
+    - /logs/mod/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: mod
+    nodo: tesua304
+  tags: ["subsistema","pimx","mod"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/mod/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: mod
+#  tags: ["subsworkload","pimx","mod"]
+#  fields_under_root: true
+
+##MON
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mon/tespi/wl/mon.log
+#    - /logs/mon/tespi/wl/mon.log.1
+#    - /logs/mon/tespi/wl/mon.log.2
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: mon
+#  tags: ["subsistema","pimx","mon"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#   harvester_limit: 100
+#  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/mon/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: mon
+#  tags: ["subsworkload","pimx","mon"]
+#  fields_under_root: true
+
+##ODR
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/odr/tespi/wl/subsistema.log
+    - /logs/odr/tespi/wl/subsistema.log.1
+    - /logs/odr/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: odr
+    nodo: tesua304
+  tags: ["subsistema","pimx","odr"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/odr/tespi/wl/subsWorkLoad_odr.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: odr
+#  tags: ["subsworkload","pimx","odr"]
+#  fields_under_root: true
+
+# ##OFA
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/ofa/tespi/wl/subsistema.log
+#     - /logs/ofa/tespi/wl/subsistema.log.1
+#     - /logs/ofa/tespi/wl/subsistema.log.2
+#   fields:
+#     ambiente: PruebasIntegrales
+#     frente: ofa
+#     nodo: tesua304
+#   tags: ["subsistema","pimx","ofa"]
+#   fields_under_root: true
+#   multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#   multiline.negate: true
+#   multiline.match: after
+#   harvester_limit: 100
+#   close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/ofa/tespi/wl/SubsWorkLoad_ofa.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: ofa
+#  tags: ["subsworkload","pimx","ofa"]
+#  fields_under_root: true
+
+##PLA
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/pla/tespi/wl/subsistema.log
+    - /logs/pla/tespi/wl/subsistema.log.1
+    - /logs/pla/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: pla
+    nodo: tesua304
+  tags: ["subsistema","pimx","pla"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/pla/tespi/wl/subsWorkLoad_pla.log*
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: pla
+#  tags: ["subsworkload","pimx","pla"]
+#  fields_under_root: true
+
+##PRO
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/pro/tespi/wl/subsistema.log
+    - /logs/pro/tespi/wl/subsistema.log.1
+    - /logs/pro/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: pro
+    nodo: tesua304
+  tags: ["subsistema","pimx","pro"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/pro/tespi/wl/subsWorkLoad_pro.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: pro
+#  tags: ["subsworkload","pimx","pro"]
+#  fields_under_root: true
+
+##REC
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/rec/tespi/wl/subsistema.log
+    - /logs/rec/tespi/wl/subsistema.log.1
+    - /logs/rec/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: rec
+    nodo: tesua304
+  tags: ["subsistema","pimx","rec"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/rec/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: rec
+#    nodo: tesua304
+#  tags: ["subsworkload","pimx","rec"]
+#  fields_under_root: true
+
+##RED
+- type: log
+  enabled: true
+  paths:
+    - /logs/red/tespi/wl/switch.*
+#    - /logs/red/tespi/wl/switch.log.1
+#    - /logs/red/tespi/wl/switch.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: red
+    nodo: tesua304
+  tags: ["subsistema","pimx","red"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/red/tespi/wl/swit.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: red
+#  tags: ["subsworkload","pimx","red"]
+#  fields_under_root: true
+
+##SAP
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sap/tespi/wl/subsistema.log
+    - /logs/sap/tespi/wl/subsistema.log.1
+    - /logs/sap/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: sap
+    nodo: tesua304
+  tags: ["subsistema","pimx","sap"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sap/tespi/wl/subsWorkLoad_sap.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: sap
+#  tags: ["subsworkload","pimx","sap"]
+#  fields_under_root: true
+
+##SCE
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sce/tespi/wl/subsistema.log
+    - /logs/sce/tespi/wl/subsistema.log.1
+    - /logs/sce/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: sce
+    nodo: tesua304
+  tags: ["subsistema","pimx","sce"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sce/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: sce
+#  tags: ["subsworkload","pimx","sce"]
+#  fields_under_root: true
+
+##SCH
+- type: log
+  enabled: true
+  paths:
+    - /logs/sch/tespi/wl/scheduler.log
+    - /logs/sch/tespi/wl/scheduler.log.1
+    - /logs/sch/tespi/wl/scheduler.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: sch
+    nodo: tesua304
+  tags: ["subsistema","pimx","sch"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/sch/tespi/wl/subsWorkLoad.log*
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: sch
+#  tags: ["subsworkload","pimx","sch"]
+#  fields_under_root: true
+
+##SER
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/ser/tespi/wl/subsistema.log
+    - /logs/ser/tespi/wl/subsistema.log.1
+    - /logs/ser/tespi/wl/subsistema.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: ser
+    nodo: tesua304
+  tags: ["subsistema","pimx","ser"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/ser/tespi/wl/subsWorkLoad_ser.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: ser
+#  tags: ["subsworkload","pimx","ser"]
+#  fields_under_root: true
+
+# ##UNI
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/uni/tespi/wl/subsistema.log
+#     - /logs/uni/tespi/wl/subsistema.log.1
+#     - /logs/uni/tespi/wl/subsistema.log.2
+#   fields:
+#     ambiente: PruebasIntegrales
+#     frente: uni
+#     nodo: tesua304
+#   tags: ["subsistema","pimx","uni"]
+#   fields_under_root: true
+#   multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#   multiline.negate: true
+#   multiline.match: after
+#   harvester_limit: 100
+#   close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/uni/tespi/wl/SubsWorkLoad_pru.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: uni
+#  tags: ["subsworkload","pimx","uni"]
+#  fields_under_root: true
+
+##WES
+- type: log
+  enabled: true
+  paths:
+    - /logs/wes/tespi/wl/webservices.log
+    - /logs/wes/tespi/wl/webservices.log.1
+    - /logs/wes/tespi/wl/webservices.log.2
+  fields:
+    ambiente: PruebasIntegrales
+    frente: wes
+    nodo: tesua304
+  tags: ["subsistema","pimx","wes"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  paths:
+#    - /logs/wes/tespi/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: PruebasIntegrales
+#    frente: wes
+#  tags: ["subsworkload","pimx","wes"]
+#  fields_under_root: true
+
+#============================= Filebeat modules ===============================
+
+filebeat.config.modules:
+  # Glob pattern for configuration loading
+  path: ${path.config}/modules.d/*.yml
+
+  # Set to true to enable config reloading
+  reload.enabled: true
+
+  # Period on which files under path should be checked for changes
+  reload.period: 10s
+
+#==================== Elasticsearch template setting ==========================
+
+setup.template.settings:
+  index.number_of_shards: 1
+  #index.codec: best_compression
+  _source.enabled: true
+
+#================================ General =====================================
+
+# The name of the shipper that publishes the network data. It can be used to group
+# all the transactions sent by a single shipper in the web interface.
+#name:
+
+# The tags of the shipper are included in their own field with each
+# transaction published.
+
+
+# Optional fields that you can specify to add additional information to the
+# output.
+# fields:
+#  env: staging
+
+#============================== Dashboards =====================================
+# These settings control loading the sample dashboards to the Kibana index. Loading
+# the dashboards is disabled by default and can be enabled either by setting the
+# options here or by using the `setup` command.
+#setup.dashboards.enabled: false
+
+# The URL from where to download the dashboards archive. By default this URL
+# has a value which is computed based on the Beat name and version. For released
+# versions, this URL points to the dashboard archive on the artifacts.elastic.co
+# website.
+#setup.dashboards.url:
+
+#============================== Kibana =====================================
+
+# Starting with Beats version 6.0.0, the dashboards are loaded via the Kibana API.
+# This requires a Kibana endpoint configuration.
+setup.kibana:
+
+  # Kibana Host
+  # Scheme and port can be left out and will be set to the default (http and 5601)
+  # In case you specify and additional path, the scheme is required: http://localhost:5601/path
+  # IPv6 addresses should always be defined as: https://[2001:db8::1]:5601
+  host: "10.221.1.33:5601"
+
+  # Kibana Space ID
+  # ID of the Kibana Space into which the dashboards should be loaded. By default,
+  # the Default Space will be used.
+  #space.id:
+
+#============================= Elastic Cloud ==================================
+
+# These settings simplify using Filebeat with the Elastic Cloud (https://cloud.elastic.co/).
+
+# The cloud.id setting overwrites the `output.elasticsearch.hosts` and
+# `setup.kibana.host` options.
+# You can find the `cloud.id` in the Elastic Cloud web UI.
+#cloud.id:
+
+# The cloud.auth setting overwrites the `output.elasticsearch.username` and
+# `output.elasticsearch.password` settings. The format is `<user>:<pass>`.
+#cloud.auth:
+
+#================================ Outputs =====================================
+
+# Configure what output to use when sending the data collected by the beat.
+
+#-------------------------- Elasticsearch output ------------------------------
+# output.elasticsearch:
+  # Array of hosts to connect to.
+  # hosts: ["localhost:9200"]
+
+  # Optional protocol and basic auth credentials.
+  #protocol: "https"
+  #username: "elastic"
+  #password: "changeme"
+
+#----------------------------- Logstash output --------------------------------
+output.logstash:
+  # Boolean flag to enable or disable the output module.
+  enabled: true
+
+  # The Logstash hosts
+  hosts: ["10.221.1.33:5008"]
+
+  compression_level: 3
+
+  # Number of workers per Logstash host.
+  worker: 4
+
+  # The number of seconds to wait before trying to reconnect to Logstash
+  # after a network error. After waiting backoff.init seconds, the Beat
+  # tries to reconnect. If the attempt fails, the backoff timer is increased
+  # exponentially up to backoff.max. After a successful connection, the backoff
+  # timer is reset. The default is 1s.
+  backoff.init: 1s
+
+  # The maximum number of seconds to wait before attempting to connect to
+  # Logstash after a network error. The default is 60s.
+  backoff.max: 15s
+
+  # Optional SSL. By default is off.
+  # List of root certificates for HTTPS server verifications
+  #ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+
+  # Certificate for SSL client authentication
+  #ssl.certificate: "/etc/pki/client/cert.pem"
+
+  # Client Certificate Key
+  #ssl.key: "/etc/pki/client/cert.key"
+
+  # The maximum number of events to bulk in a single Logstash request. The
+  # default is 2048.
+  bulk_max_size: 1536
+
+  # The number of seconds to wait for responses from the Logstash server before
+  # timing out. The default is 30s.
+  timeout: 30s
+
+#================================ Processors =====================================
+
+# Configure processors to enhance or manipulate events generated by the beat.
+
+processors:
+  #- add_host_metadata: ~
+  #- add_cloud_metadata: ~
+  - drop_fields:
+      fields: ["ecs.version", "input.type", "agent"]
+
+#================================ Logging =====================================
+
+# Sets log level. The default log level is info.
+# Available log levels are: error, warning, info, debug
+#logging.level: debug
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
+  interval: 24h
+  rotateonstartup: false
+
+# At debug level, you can selectively enable logging only for some components.
+# To enable all selectors use ["*"]. Examples of other selectors are "beat",
+# "publish", "service".
+#logging.selectors: ["*"]
+
+#============================== X-Pack Monitoring ===============================
+# filebeat can export internal metrics to a central Elasticsearch monitoring
+# cluster.  This requires xpack monitoring to be enabled in Elasticsearch.  The
+# reporting is disabled by default.
+
+# Set to true to enable the monitoring reporter.
+monitoring.enabled: true
+
+# Sets the UUID of the Elasticsearch cluster under which monitoring data for this
+# Filebeat instance will appear in the Stack Monitoring UI. If output.elasticsearch
+# is enabled, the UUID is derived from the Elasticsearch cluster referenced by output.elasticsearch.
+monitoring.cluster_uuid: H-TCbuXWRYK7ilGPlB1K2A
+
+# Uncomment to send the metrics to Elasticsearch. Most settings from the
+# Elasticsearch output are accepted here as well.
+# Note that the settings should point to your Elasticsearch *monitoring* cluster.
+# Any setting that is not set is automatically inherited from the Elasticsearch
+# output configuration, so if you have the Elasticsearch output configured such
+# that it is pointing to your Elasticsearch monitoring cluster, you can simply
+# uncomment the following line.
+monitoring.elasticsearch:
+ hosts: ["10.221.1.33:9200"]
+#================================= Migration ==================================
+
+# This allows to enable 6.7 migration aliases
+#migration.6_to_7.enabled: true

@@ -1,0 +1,27 @@
+es_host: coordinator
+es_port: 9200
+
+name: telegram_rule_slabtracer-Frecuency
+
+type: frequency
+
+index: slabtracer-logs-*
+
+num_events: 5
+timeframe:
+  hours: 1
+
+filter:
+- query:
+    query_string:
+        query: "message: \"Finaliza Event: \/api\/ubicacion-mats\" "
+
+alert:
+- "telegram"
+
+alert_text: "Se consulto ubicacion-mats \n {1}"
+alert_text_args: [ "kubernetes.container.name", "message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: 529097483:AAGwI-v1IcqJeSGek2qnXhf3RwB0O3cR9jc
+telegram_room_id: "-309028464"

@@ -1,0 +1,41 @@
+es_host: coordinator
+es_port: 9200
+
+name: Error_timeout_store_procedure_dhl
+
+index: nca-hub-conn-*
+
+type: "frequency"
+
+num_events: 2
+
+timeframe:
+    minutes: 30
+
+realert:
+    minutes: 30
+
+exponential_realert:
+    hours: 24
+
+filter:
+- query:
+    query_string:
+        query: 'kubernetes.container.name.keyword: dhl-dhlconectornca AND message: "Error de Timeout al ejecutar el proceso "'
+
+alert:
+- "ms_teams"
+- "telegram"
+
+alert_text: | 
+     Dio timeout la ejecucion de un Microlote : {}!
+     [Ver deploy en Kibana](http://10.221.1.34:5601/app/logtrail#/?q=kubernetes.container.name.keyword: dhl-dhlconectornca AND message: "Error de Timeout al ejecutar el proceso&t=Now&i=nca-hub-conn-*&_g=())
+
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/33a146157701493bab4ea55378841897/b55936b3-d075-489f-a562-d826ac699863"
+ms_teams_alert_summary: "¡Error TimeOut PRO!"
+
+telegram_bot_token: "1584605892:AAG7OfcZCBXrnNmWbUL6dIcoa3pXpv_U2uY"
+telegram_room_id: "-414597012"

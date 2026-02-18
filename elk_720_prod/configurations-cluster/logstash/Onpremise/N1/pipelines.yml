@@ -1,0 +1,2 @@
+- pipeline.id: filebeat_nca_mx_1_logs
+  path.config: "/usr/share/logstash/pipeline/logstash.conf"

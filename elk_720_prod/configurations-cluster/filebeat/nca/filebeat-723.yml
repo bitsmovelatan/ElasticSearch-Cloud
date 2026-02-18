@@ -1,0 +1,1015 @@
+###################### Filebeat Configuration Example #########################
+
+# This file is an example configuration file highlighting only the most common
+# options. The filebeat.reference.yml file from the same directory contains all the
+# supported options with more comments. You can use it as a reference.
+#
+# You can find the full configuration reference here:
+# https://www.elastic.co/guide/en/beats/filebeat/index.html
+
+# For more available modules and options, please see the filebeat.reference.yml sample
+# configuration file.
+
+#=========================== Filebeat inputs =============================
+
+filebeat.inputs: 
+
+# Each - is an input. Most options can be set at the input level, so
+# you can use different inputs for various configurations.
+# Below are the input specific configurations.
+
+##API
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+   - /logs/api/hylca/wl/subsistema.log*
+  fields:
+   ambiente: ProduccionMX
+   frente: api
+   nodo: hylua723
+  tags: ["subsistema","prodmx","api"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_timeout: 5m
+  close_removed: true
+  scan_frequency: 2s
+
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#    - /logs/api/hylca/wl/subsWorkLoad_api.log
+#   fields:
+#    ambiente: ProduccionMX
+#    frente: api
+#   tags: ["subsworkload","prodmx","api"]
+#   fields_under_root: true
+
+##APT 
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1  
+#  paths:
+#    - /logs/apt/hylca/wl/subsistema.log*
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: apt
+#    nodo: hylua723
+#  tags: ["subsistema","prodmx","apt"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#  harvester_limit: 600
+#  close_inactive: 10s
+#  close_removed: true
+#  close_timeout: 5m
+#  scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/apt/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: apt
+#  tags: ["subsworkload","prodmx","apt"]
+#  fields_under_root: true
+
+##CAM
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cam/hylca/wl/subsistema.log*
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: cam
+#  tags: ["subsistema","prodmx","cam"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#  close_removed: true
+#  tail_files: true    
+#  ignore_older: 2m
+#  clean_inactive: 3m
+#  close_inactive: 5m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/cam/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: cam
+#  tags: ["subsworkload","prodmx","cam"]
+#  fields_under_root: true
+
+##CIL
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cil/hylca/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: cil
+    nodo: hylua723
+  tags: ["subsistema","prodmx","cil"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_timeout: 5m
+  close_removed: true
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/cil/hylca/subsWorkLoad_cil.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: cil
+#   tags: ["subsworkload","prodmx","cil"]
+#   fields_under_root: true
+
+##CLD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+   - /logs/cld/hylca/wl/subsistema.log*
+  fields:
+   ambiente: ProduccionMX
+   frente: cld
+   nodo: hylua723
+  tags: ["subsistema","prodmx","cld"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#    - /logs/cld/hylca/wl/subsWorkLoad.log
+#   fields:
+#    ambiente: ProduccionMX
+#    frente: cld
+#   tags: ["subsworkload","prodmx","cld"]
+#   fields_under_root: true
+
+##CMI
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/cmi/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: cmi
+    nodo: hylua723
+  tags: ["subsistema","prodmx","cmi"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/cmi/hylca/wl/subsWorkLoad_cmi.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: cmi
+#   tags: ["subsworkload","prodmx","cmi"]
+#   fields_under_root: true
+
+##DWH
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/dwh/hylca/wl/dwh.log.*
+  fields:
+    ambiente: ProduccionMX
+    frente: dwh
+    nodo: hylua723
+  tags: ["subsistema","prodmx","dwh"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/dwh/hylca/wl/subsWorkLoad_cmi.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: dwh
+#   tags: ["subsworkload","prodmx","dwh"]
+#   fields_under_root: true
+
+##FLU
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/flu/hylca/wl/subsistema.log*
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: flu
+#  tags: ["subsistema","prodmx","flu"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#  close_removed: true
+#  tail_files: true    
+#  ignore_older: 2m
+#  clean_inactive: 3m
+#  close_inactive: 5m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/flu/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: flu
+#  tags: ["subsworkload","prodmx","flu"]
+#  fields_under_root: true
+
+##IYD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/iyd/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: iyd
+    nodo: hylua723
+  tags: ["subsistema","prodmx","iyd"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 400
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/iyd/hylca/wl/subsWorkLoad_iyd.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: iyd
+#  tags: ["subsworkload","prodmx","iyd"]
+#  fields_under_root: true
+
+##LAB
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/lab/hylca/wl/subsistema.log*
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: lab
+#     nodo: hylua723
+#   tags: ["subsistema","prodmx","lab"]
+#   fields_under_root: true
+#   multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#   multiline.negate: true
+#   multiline.match: after
+#   exclude_lines: ["oracle.jbo.SQLStmtException","java.lang.NumberFormatException"]
+#   harvester_limit: 600
+#   close_inactive: 5s
+#   close_removed: true
+#   close_timeout: 5m
+#   scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lab/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: lab
+#  tags: ["subsworkload","prodmx","lab"]
+#  fields_under_root: true
+
+##LIN
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lin/hylca/wl/subsistema.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: lin
+#  tags: ["subsistema","prodmx","lin"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#  tail_files: true
+#  harvester_limit: 700
+#  close_inactive: 10s
+#  close_removed: true
+#  close_timeout: 15m
+#  scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/lin/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: lin
+#  tags: ["subsworkload","prodmx","lin"]
+#  fields_under_root: true
+
+##MOD
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/mod/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: mod
+    nodo: hylua723
+  tags: ["subsistema","prodmx","mod"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/mod/hylca/wl/subsWorkLoad_mod.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: mod
+#   tags: ["subsworkload","prodmx","mod"]
+#   fields_under_root: true
+
+##MON
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/mon/hylca/wl/subsistema.log*
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: mon
+#  tags: ["subsistema","prodmx","mon"]
+#  fields_under_root: true
+#  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#  multiline.negate: true
+#  multiline.match: after
+#  close_removed: true
+#  tail_files: true    
+#  ignore_older: 2m
+#  clean_inactive: 3m
+#  close_inactive: 5m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/mon/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: mon
+#  tags: ["subsworkload","prodmx","mon"]
+#  fields_under_root: true
+
+##ODR
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/odr/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: odr
+    nodo: hylua723
+  tags: ["subsistema","prodmx","odr"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/odr/hylca/wl/subsWorkLoad_odr.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: odr
+#   tags: ["subsworkload","prodmx","odr"]
+#   fields_under_root: true
+
+##OFA
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/ofa/hylca/wl/subsistema.log*
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: ofa
+#     nodo: hylua723
+#   tags: ["subsistema","prodmx","ofa"]
+#   fields_under_root: true
+#   multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+#   multiline.negate: true
+#   multiline.match: after
+#   harvester_limit: 600
+#   close_inactive: 10s
+#   close_removed: true
+#   close_timeout: 5m
+#   scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/ofa/hylca/wl/SubsWorkLoad_ofa.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: ofa
+#  tags: ["subsworkload","prodmx","ofa"]
+#  fields_under_root: true
+
+##PLA
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+   - /logs/pla/hylca/wl/subsistema.log*
+  fields:
+   ambiente: ProduccionMX
+   frente: pla
+   nodo: hylua723
+  tags: ["subsistema","prodmx","pla"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#    - /logs/pla/hylca/wl/subsWorkLoad_pla.log
+#   fields:
+#    ambiente: ProduccionMX
+#    frente: pla
+#   tags: ["subsworkload","prodmx","pla"]
+#   fields_under_root: true
+
+##PRO
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/pro/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: pro
+    nodo: hylua723
+  tags: ["subsistema","prodmx","pro"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/pro/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: pro
+#  tags: ["subsworkload","prodmx","pro"]
+#  fields_under_root: true
+
+##REC
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/rec/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: rec
+    nodo: hylua723
+  tags: ["subsistema","prodmx","rec"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_timeout: 5m
+  close_removed: true
+  scan_frequency: 2s
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/rec/hylca/wl/subsWorkLoad.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: rec
+#   tags: ["subsworkload","prodmx","rec"]
+#   fields_under_root: true
+
+##RED
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/red/hylca/wl/switch.log.*
+  fields:
+    ambiente: ProduccionMX
+    frente: red
+    nodo: hylua723
+  tags: ["subsistema","prodmx","red"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 300
+  close_inactive: 10s
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/red/hylca/wl/subsWorkLoad.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: red
+#   tags: ["subsworkload","prodmx","red"]
+#   fields_under_root: true
+
+##SAP
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sap/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: sap
+    nodo: hylua723
+  tags: ["subsistema","prodmx","sap"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 100
+  close_inactive: 1m
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sap/hylca/wl/subsWorkLoad_sap.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: sap
+#  tags: ["subsworkload","prodmx","sap"]
+#  fields_under_root: true
+
+##SCE
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sce/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: sce
+    nodo: hylua723
+  tags: ["subsistema","prodmx","sce"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+##SCH
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/sch/hylca/wl/scheduler.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: sch
+    nodo: hylua723
+  tags: ["subsistema","prodmx","sch"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 200
+  close_inactive: 10s
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+#- type: log
+#  enabled: true
+#  encoding: ISO-8859-1
+#  paths:
+#    - /logs/sce/hylca/wl/subsWorkLoad.log
+#  fields:
+#    ambiente: ProduccionMX
+#    frente: sce
+#  tags: ["subsworkload","prodmx","sce"]
+#  fields_under_root: true
+
+##SER
+- type: log
+  enabled: true
+  encoding: ISO-8859-1
+  paths:
+    - /logs/ser/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: ser
+    nodo: hylua723
+  tags: ["subsistema","prodmx","ser"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/ser/hylca/wl/subsWorkLoad_ser.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: ser
+#   tags: ["subsworkload","prodmx","ser"]
+#   fields_under_root: true
+
+##UNI
+- type: log
+  enabled: true
+  encoding: ISO-8859-1  
+  paths:
+    - /logs/uni/hylca/wl/subsistema.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: uni
+    nodo: hylua723
+  tags: ["subsistema","prodmx","uni"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  #exclude_lines: ["Se ejecuta el setObjectAttributeTo de UnificadaReflectionHelper"]
+  harvester_limit: 100
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/uni/hylca/wl/SubsWorkLoad_pru.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: uni
+#   tags: ["subsworkload","prodmx","uni"]
+#   fields_under_root: true
+
+##WES
+- type: log
+  enabled: true
+  encoding: ISO-8859-1  
+  paths:
+    - /logs/wes/hylca/wl/webservices.log*
+  fields:
+    ambiente: ProduccionMX
+    frente: wes
+    nodo: hylua723
+  tags: ["subsistema","prodmx","wes"]
+  fields_under_root: true
+  multiline.pattern:  "^(DEBUG|INFO|WARN|ERROR|FATAL|TRACE)"
+  multiline.negate: true
+  multiline.match: after
+  harvester_limit: 50
+  close_inactive: 1m
+  close_removed: true
+  close_timeout: 5m
+  scan_frequency: 2s
+
+
+# - type: log
+#   enabled: true
+#   encoding: ISO-8859-1
+#   paths:
+#     - /logs/wes/hylca/wl/SubsWorkLoad_wes.log
+#   fields:
+#     ambiente: ProduccionMX
+#     frente: wes
+#   tags: ["subsworkload","prodmx","wes"]
+#   fields_under_root: true
+
+#============================= Filebeat modules ===============================
+
+filebeat.config.modules:
+  # Glob pattern for configuration loading
+  path: ${path.config}/modules.d/*.yml
+
+  # Set to true to enable config reloading
+  reload.enabled: false
+
+  # Period on which files under path should be checked for changes
+  reload.period: 10s
+
+#==================== Elasticsearch template setting ==========================
+
+setup.template.settings:
+  index.number_of_shards: 1
+  #index.codec: best_compression
+  _source.enabled: true
+
+#================================ General =====================================
+
+# The name of the shipper that publishes the network data. It can be used to group
+# all the transactions sent by a single shipper in the web interface.
+#name:
+
+# The tags of the shipper are included in their own field with each
+# transaction published.
+
+
+
+
+# Optional fields that you can specify to add additional information to the
+# output.
+# fields:
+#  env: staging
+
+#============================== Dashboards =====================================
+# These settings control loading the sample dashboards to the Kibana index. Loading
+# the dashboards is disabled by default and can be enabled either by setting the
+# options here or by using the `setup` command.
+#setup.dashboards.enabled: false
+
+# The URL from where to download the dashboards archive. By default this URL
+# has a value which is computed based on the Beat name and version. For released
+# versions, this URL points to the dashboard archive on the artifacts.elastic.co
+# website.
+#setup.dashboards.url:
+
+#============================== Kibana =====================================
+
+# Starting with Beats version 6.0.0, the dashboards are loaded via the Kibana API.
+# This requires a Kibana endpoint configuration.
+setup.kibana:
+
+  # Kibana Host
+  # Scheme and port can be left out and will be set to the default (http and 5601)
+  # In case you specify and additional path, the scheme is required: http://localhost:5601/path
+  # IPv6 addresses should always be defined as: https://[2001:db8::1]:5601
+  host: "10.190.169.15:5601"
+
+  # Kibana Space ID
+  # ID of the Kibana Space into which the dashboards should be loaded. By default,
+  # the Default Space will be used.
+  #space.id:
+
+#============================= Elastic Cloud ==================================
+
+# These settings simplify using Filebeat with the Elastic Cloud (https://cloud.elastic.co/).
+
+# The cloud.id setting overwrites the `output.elasticsearch.hosts` and
+# `setup.kibana.host` options.
+# You can find the `cloud.id` in the Elastic Cloud web UI.
+#cloud.id:
+
+# The cloud.auth setting overwrites the `output.elasticsearch.username` and
+# `output.elasticsearch.password` settings. The format is `<user>:<pass>`.
+#cloud.auth:
+
+#================================ Outputs =====================================
+
+# Configure what output to use when sending the data collected by the beat.
+
+#-------------------------- Elasticsearch output ------------------------------
+# output.elasticsearch:
+  # Array of hosts to connect to.
+  # hosts: ["localhost:9200"]
+
+  # Optional protocol and basic auth credentials.
+  #protocol: "https"
+  #username: "elastic"
+  #password: "changeme"
+
+#----------------------------- Logstash output --------------------------------
+output.logstash:
+  # Boolean flag to enable or disable the output module.
+  enabled: true
+
+# The Logstash hosts
+  hosts: ["10.190.169.14:5006"]
+
+  # Optionally load-balance events between Logstash hosts. Default is false.
+  loadbalance: false
+
+  compression_level: 3
+
+  # Number of workers per Logstash host.
+  worker: 16
+
+  # The number of seconds to wait before trying to reconnect to Logstash
+  # after a network error. After waiting backoff.init seconds, the Beat
+  # tries to reconnect. If the attempt fails, the backoff timer is increased
+  # exponentially up to backoff.max. After a successful connection, the backoff
+  # timer is reset. The default is 1s.
+  backoff.init: 1s
+
+  # The maximum number of seconds to wait before attempting to connect to
+  # Logstash after a network error. The default is 60s.
+  backoff.max: 15s
+
+  # Optional SSL. By default is off.
+  # List of root certificates for HTTPS server verifications
+  #ssl.certificate_authorities: ["/etc/pki/root/ca.pem"]
+
+  # Certificate for SSL client authentication
+  #ssl.certificate: "/etc/pki/client/cert.pem"
+
+  # Client Certificate Key
+  #ssl.key: "/etc/pki/client/cert.key"
+
+  # The maximum number of events to bulk in a single Logstash request. The
+  # default is 2048.
+  bulk_max_size: 2048
+
+  # The number of seconds to wait for responses from the Logstash server before
+  # timing out. The default is 30s.
+  timeout: 30s
+
+#================================ Processors =====================================
+
+# Configure processors to enhance or manipulate events generated by the beat.
+
+processors:
+  #- add_host_metadata: ~
+  #- add_cloud_metadata: ~
+  - drop_fields:
+      fields: ["ecs.version", "input.type", "agent"]
+
+#================================ Logging =====================================
+
+# Sets log level. The default log level is info.
+# Available log levels are: error, warning, info, debug
+#logging.level: debug
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
+  interval: 24h
+  rotateonstartup: false
+
+# At debug level, you can selectively enable logging only for some components.
+# To enable all selectors use ["*"]. Examples of other selectors are "beat",
+# "publish", "service".
+#logging.selectors: ["*"]
+
+#============================== X-Pack Monitoring ===============================
+# filebeat can export internal metrics to a central Elasticsearch monitoring
+# cluster.  This requires xpack monitoring to be enabled in Elasticsearch.  The
+# reporting is disabled by default.
+
+# Set to true to enable the monitoring reporter.
+monitoring.enabled: true
+
+# Sets the UUID of the Elasticsearch cluster under which monitoring data for this
+# Filebeat instance will appear in the Stack Monitoring UI. If output.elasticsearch
+# is enabled, the UUID is derived from the Elasticsearch cluster referenced by output.elasticsearch.
+monitoring.cluster_uuid: "F2eZ2OEoQFmFZ3zi4FSxQw"
+
+# Uncomment to send the metrics to Elasticsearch. Most settings from the
+# Elasticsearch output are accepted here as well.
+# Note that the settings should point to your Elasticsearch *monitoring* cluster.
+# Any setting that is not set is automatically inherited from the Elasticsearch
+# output configuration, so if you have the Elasticsearch output configured such
+# that it is pointing to your Elasticsearch monitoring cluster, you can simply
+# uncomment the following line.
+monitoring.elasticsearch:
+ hosts: ["10.190.169.15:9200"]
+#================================= Migration ==================================
+
+# This allows to enable 6.7 migration aliases
+#migration.6_to_7.enabled: true
+
+

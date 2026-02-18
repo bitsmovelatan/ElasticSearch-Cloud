@@ -1,0 +1,39 @@
+es_host: coordinator
+es_port: 9200
+name: "INBOND Vencido."
+type: "frequency"
+
+index: new-logs-*
+
+query_key: "message"
+
+num_events: 1
+
+timeframe:
+  days: 1
+  
+realert:
+  days: 1
+
+query_key: "message"
+
+filter:
+- query:
+    query_string:
+      query: "app_name: \"IMPORTACION\" "
+- query:
+    query_string:
+      query: "java_class: \"SchAlerta\" "      
+- query:
+    query_string:
+      query: "message: \"Embarques con INBOND vencido:\"" 
+
+alert:
+- "telegram"
+
+alert_text: "{}"
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001203520085"

@@ -1,0 +1,139 @@
+version: '2.2'
+services:
+  logstash-lin:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-lin
+    environment:
+      - node.name=logstash-lin
+      - http.port=9500
+      - http.host=logstash-lin
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Onpremise/N1/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Onpremise/N1/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5005:5005
+      - 9500:9500
+
+  logstash-723-724:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-723-724
+    environment:
+      - node.name=logstash-723-724
+      - http.port=9501
+      - http.host=logstash-723-724
+      - pipeline.workers=8
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Onpremise/N2/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Onpremise/N2/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5006:5006
+      - 9501:9501
+
+  logstash-725-726:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-725-726
+    environment:
+      - node.name=logstash-725-726
+      - http.port=9502
+      - http.host=logstash-725-726
+      - pipeline.workers=8
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Onpremise/N3/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Onpremise/N3/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5007:5007
+      - 9502:9502
+
+#  logstash-apt:
+#    restart: on-failure
+#    image: docker.elastic.co/logstash/logstash:7.9.2
+#    container_name: logstash-apt
+#    environment:
+#      - node.name=logstash-apt
+#      - http.port=9503
+#      - http.host=logstash-apt
+#      - pipeline.workers=4
+#      - pipeline.batch.size=2048
+#      - pipeline.batch.delay=50
+#      - xpack.monitoring.enabled=true
+#      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+#    volumes:
+#      - ./configuraciones-cluster/logstash/Onpremise/N4/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+#      - ./configuraciones-cluster/logstash/Onpremise/N4/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+#    networks:
+#      - elastic
+#    ports:
+#      - 5008:5008
+#      - 9503:9503
+
+#  logstash-ofa:
+#    restart: on-failure
+#    image: docker.elastic.co/logstash/logstash:7.9.2
+#    container_name: logstash-ofa
+#    environment:
+#      - node.name=logstash-ofa
+#      - http.port=9505
+#      - http.host=logstash-ofa
+#      - pipeline.workers=4
+#      - pipeline.batch.size=2048
+#      - pipeline.batch.delay=50
+#      - xpack.monitoring.enabled=true
+#      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+#    volumes:
+#      - ./configuraciones-cluster/logstash/Onpremise/N5/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+#      - ./configuraciones-cluster/logstash/Onpremise/N5/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+#    networks:
+#      - elastic
+#    ports:
+#      - 5004:5004
+#      - 9505:9505
+
+  logstash-lab:
+    restart: on-failure
+    image: docker.elastic.co/logstash/logstash:7.9.2
+    container_name: logstash-lab
+    environment:
+      - node.name=logstash-lab
+      - http.port=9506
+      - http.host=logstash-lab
+      - pipeline.workers=4
+      - pipeline.batch.size=2048
+      - pipeline.batch.delay=50
+      - xpack.monitoring.enabled=true
+      - xpack.monitoring.elasticsearch.hosts=["10.190.169.15:9200"]
+    volumes:
+      - ./configuraciones-cluster/logstash/Onpremise/N6/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones-cluster/logstash/Onpremise/N6/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:rw
+    networks:
+      - elastic
+    ports:
+      - 5003:5003
+      - 9506:9506
+
+
+networks:
+  elastic:
+    driver: bridge
+

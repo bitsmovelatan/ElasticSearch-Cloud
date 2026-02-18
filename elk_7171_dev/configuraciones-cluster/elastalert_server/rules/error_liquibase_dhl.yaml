@@ -1,0 +1,25 @@
+es_host: coordinator
+es_port: 9200
+
+name: Error LiquiBase Inicio Microservicio DHL
+
+type: any
+
+index: nca-hub-conn-*
+filter:
+- query:
+    query_string:
+        query: "Error creating bean with name 'liquibase' defined in class path resource [tessa/dhl/viajes/config/LiquibaseConfiguration.class]"
+
+alert:
+- "ms_teams"
+
+alert_text: | 
+    El microservicio {0} NO inició por ERROR en liquibase en DEV!! 
+    [Ver deploy en Kibana](http://10.221.1.33:5601/app/logtrail#/?t=Now&i=nca-hub-conn-*&h={2}&q=kubernetes.pod.name:%22{1}%22)
+alert_text_args: ["kubernetes.labels.app", "kubernetes.pod.name","kubernetes.container.name"]
+alert_text_type: alert_text_only
+
+ms_teams_webhook_url: "https://ternium.webhook.office.com/webhookb2/9c476ed2-2d0b-4e4c-a520-50844aa616ba@ba4b5b72-704f-43e8-88a7-720311750a10/IncomingWebhook/f1c6d18f348f4e38a6a5617b337385b1/4b28bd4e-c3c7-465d-8d31-c3f5831605de"
+ms_teams_alert_summary: "¡Deploy en ambiente DEV FALLIDO!"
+

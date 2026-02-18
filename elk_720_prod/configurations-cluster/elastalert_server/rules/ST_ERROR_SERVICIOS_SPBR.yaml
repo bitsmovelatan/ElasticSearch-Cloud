@@ -1,0 +1,35 @@
+es_host: "coordinator"
+es_port: 9200
+name: "Error de conexion en servicio de SPBR"
+
+type: frequency
+
+num_events: 1
+
+timeframe:
+  days: 1
+  
+realert:
+  days: 1
+
+index: new-logs-*
+query_key: "message"
+
+filter:
+- query:
+    query_string:
+      query: "app_name: \"GSM_CONNECTOR\" "
+- query:
+    query_string:
+      query:  "message: \"Error de conexión en servicio de SPBR\"" 
+
+
+alert:
+- "telegram"
+
+alert_text: "{}"
+alert_text_args: ["message"]
+alert_text_type: alert_text_only
+
+telegram_bot_token: "1966984229:AAGILwMk4WpAj1jAdaSqFDVMKgVS99vqWKw"
+telegram_room_id: "-1001675003013"

@@ -1,0 +1,179 @@
+version: '2.2'
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.1
+    container_name: elasticsearch
+    environment:
+      - node.name=elasticsearch_master
+      - node.attr.rack=rack_ES
+      - cluster.name=clusterEs
+      - cluster.initial_master_nodes=elasticsearch_master
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms4g -Xmx4g -Dlog4j2.formatMsgNoLookups=true"
+      - discovery.seed_hosts=elasticsearch
+      # - xpack.security.enabled=true
+      # - xpack.security.transport.ssl.enabled=true
+      # - xpack.security.transport.ssl.verification_mode=certificate
+      # - xpack.security.transport.ssl.keystore.path=elastic-certificates.p12
+      # - xpack.security.transport.ssl.truststore.path=elastic-certificates.p12
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      #- ./config/elasticsearch/elastic-certificates.p12:/usr/share/elasticsearch/config/elastic-certificates.p12
+      - elastic-7.2:/usr/share/elasticsearch/data
+#      - respaldo:/data/respaldo
+    networks:
+      - elastic
+    ports:
+      - 9200:9200
+      - 9300:9300
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstash
+    environment:
+      - node.name=logstash
+      - http.host=logstash
+      - "LS_JAVA_OPTS=-Xmx512m -Xms512m -Dlog4j2.formatMsgNoLookups=true"
+      - "LS_OPTS=--quiet"
+      - http.port=9600
+      - input.udp.port=5000
+      - input.tcp.port=5000
+      - xpack.monitoring.enabled=true
+      # - xpack.monitoring.elasticsearch.username=logstash_system
+      # - xpack.monitoring.elasticsearch.password=bPFpdlOmgp9Sb6H64Y3u
+      - xpack.monitoring.elasticsearch.hosts=https://elasticsearch:9200
+      # - xpack.management.enabled=true
+      # - xpack.management.pipeline.id=main
+      # - xpack.management.elasticsearch.username=logstash_admin_user
+      # - xpack.management.elasticsearch.password=bPFpdlOmgp9Sb6H64Y3u
+      # - xpack.management.elasticsearch.hosts=https://elasticsearch:9200
+    volumes:
+      - ./configuraciones/logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ./configuraciones/logstash/templates:/usr/share/logstash/config/templates:rw
+      - kibana-volume:/usr/share/logstash/data
+    networks:
+      - elastic
+    depends_on:
+      - elasticsearch
+    ports:
+      - 5000:5000/udp
+      - 5000:5000
+      - 5001:5001
+      - 9600:9600
+  logstashBeats:
+    image: docker.elastic.co/logstash/logstash:7.17.1
+    container_name: logstashBeats
+    environment:
+      - node.name=logstashBeats
+      - http.host=logstashBeats
+      - "LS_JAVA_OPTS=-Xmx512m -Xms512m -Dlog4j2.formatMsgNoLookups=true"
+      - "LS_OPTS=--quiet"
+      - http.port=9500
+      - xpack.monitoring.enabled=true
+      # - xpack.monitoring.elasticsearch.username=logstash_system
+      # - xpack.monitoring.elasticsearch.password=bPFpdlOmgp9Sb6H64Y3u
+      - xpack.monitoring.elasticsearch.hosts=https://elasticsearch:9200
+      # - xpack.management.enabled=true
+      # - xpack.management.pipeline.id=main
+      # - xpack.management.elasticsearch.username=logstash_admin_user
+      # - xpack.management.elasticsearch.password=bPFpdlOmgp9Sb6H64Y3u
+      # - xpack.management.elasticsearch.hosts=https://elasticsearch:9200
+    volumes:
+#      - ./configuraciones/logstash/pipeline/pipelines.yml:/usr/share/logstash/config/pipelines.yml:rw
+      - ./configuraciones/logstash/logstash_beats.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - ./configuraciones/logstash/logstash_ofa.conf://usr/share/logstash/pipeline/logstash.ofa.conf:rw
+      - ./configuraciones/logstash/templates:/usr/share/logstash/config/templates:rw  
+      - elastic-7.2:/usr/share/logstash/data
+    networks:
+      - elastic
+    depends_on:
+      - elasticsearch
+    ports:
+      - 5002:5002
+      - 5003:5003
+      - 5004:5004
+      - 5005:5005
+      - 5006:5006
+      - 9500:9500
+  kibana:
+    image: cfrtor/kibana-logtrail:7.17.1
+    container_name: kibana
+    environment:
+      - server.name=kibana
+      - elasticsearch.hosts=http://elasticsearch:9200
+      - kibana.defaultAppId=home
+      - "ES_JAVA_OPTS=-Xms4g -Xmx4g -Dlog4j2.formatMsgNoLookups=true"
+      # - elasticsearch.username=kibana
+      # - elasticsearch.password=4PmpMrDlNFuBE40YZRhP
+    volumes:
+      - ./configuraciones/kibana/logtrail/logtrail.json:/usr/share/kibana/plugins/logtrail/logtrail.json
+      - ./configuraciones/kibana/logtrail/main.css:/usr/share/kibana/plugins/logtrail/public/css/main.css
+      - kibana-volume:/usr/share/kibana/data
+    networks:
+      - elastic
+    depends_on:
+      - elasticsearch
+    ports:
+      - 5601:5601
+
+  apm-server:
+    image: docker.elastic.co/apm/apm-server:7.17.1
+    container_name: apm-server
+    environment:
+      - apm-server.host=apm-server
+      - apm-server.rum.enabled=true
+      - setup.kibana.host=kibana:5601
+      - output.elasticsearch.hosts=["elasticsearch:9200"] 
+      - apm-server.ilm.enabled=true
+      - setup.template.enabled=true
+      - setup.template.overwrite=true
+      - "ES_JAVA_OPTS=-Xms4g -Xmx4g -Dlog4j2.formatMsgNoLookups=true"
+      # - output.elasticsearch.protocol=https
+      # - output.elasticsearch.username=elastic
+      # - output.elasticsearch.password=T5B4yppP0rpSgLinXujv
+      - monitoring.enabled=true
+      # - monitoring.elasticsearch.protocol=https
+      # - monitoring.elasticsearch.username=apm_system
+      # - monitoring.elasticsearch.password=lbVd5wFDuDouqasFBm21
+      - monitoring.elasticsearch.hosts=elasticsearch:9200
+    networks:
+      - elastic
+    depends_on:
+      - elasticsearch
+      - kibana
+    ports:
+      - 8200:8200
+
+  heartbeat:
+    image: docker.elastic.co/beats/heartbeat:7.17.1
+    container_name: heartbeat
+    environment: 
+      - heartbeat.config.monitors.reload.enabled=true
+      - heartbeat.monitors.urls=["http://elasticsearch:9200","http://kibana:5601"]
+      - setup.dashboards.enabled=false
+      - setup.kibana.host="kibana:5601"
+      - output.elasticsearch.hosts=["elasticsearch:9200"]
+      - "ES_JAVA_OPTS=-Xms4g -Xmx4g -Dlog4j2.formatMsgNoLookups=true"
+      # - output.elasticsearch.protocol=https
+      # - output.elasticsearch.username=elastic
+      # - output.elasticsearch.password=T5B4yppP0rpSgLinXujv
+      - monitoring.enabled=true
+    networks:
+      - elastic
+    depends_on:
+      - elasticsearch
+      - kibana
+      
+volumes:
+  kibana-volume:
+    external: true
+  elastic-7.2:
+    external: true
+
+networks:
+  elastic:
+    driver: bridge
+
